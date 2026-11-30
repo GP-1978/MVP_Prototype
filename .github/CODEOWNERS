@@ -1,0 +1,14 @@
+# Shared layers are protected. Owners approve changes.
+# NOTE: repo is under a personal account (GP-1978). After moving to an org,
+# replace @GP-1978 with @<your-org>/ds-owners.
+/theme/                  @GP-1978
+/lib/                    @GP-1978
+/design-system/          @GP-1978
+/app/globals.css         @GP-1978
+/app/patterns/           @GP-1978
+/components/ui/          @GP-1978
+/components/patterns/    @GP-1978
+/CLAUDE.md               @GP-1978
+/DESIGN.md               @GP-1978
+/.claude/                @GP-1978
+/.github/                @GP-1978

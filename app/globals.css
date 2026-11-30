@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/*
+ * ONE source of truth for tokens: theme/ (MUI).
+ * MUI publishes them as --mui-* CSS variables (light + dark); Tailwind reads the same
+ * variables below, so `bg-primary` (Tailwind) and `primary.main` (MUI) are always identical.
+ * Change colours/radius/fonts in theme/palette.ts, never here.
+ */
+@custom-variant dark (&:where([data-mui-color-scheme="dark"], [data-mui-color-scheme="dark"] *));
+
+@theme inline {
+  --color-background: var(--mui-palette-background-default);
+  --color-foreground: var(--mui-palette-text-primary);
+  --color-card: var(--mui-palette-background-paper);
+  --color-muted-foreground: var(--mui-palette-text-secondary);
+  --color-border: var(--mui-palette-divider);
+
+  --color-primary: var(--mui-palette-primary-main);
+  --color-primary-foreground: var(--mui-palette-primary-contrastText);
+  --color-secondary: var(--mui-palette-secondary-main);
+  --color-secondary-foreground: var(--mui-palette-secondary-contrastText);
+  --color-destructive: var(--mui-palette-error-main);
+  --color-destructive-foreground: var(--mui-palette-error-contrastText);
+  --color-success: var(--mui-palette-success-main);
+  --color-warning: var(--mui-palette-warning-main);
+  --color-info: var(--mui-palette-info-main);
+
+  --radius-md: var(--mui-shape-borderRadius);
+  --radius-sm: calc(var(--mui-shape-borderRadius) / 2);
+  --radius-lg: calc(var(--mui-shape-borderRadius) * 1.5);
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
