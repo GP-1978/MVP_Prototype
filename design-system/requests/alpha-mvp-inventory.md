@@ -1,82 +1,99 @@
-# Alpha MVP — component & interaction inventory (draft 1)
-
-> **Note (shadcn migration):** this inventory was written against Material UI. The foundation is now shadcn/ui + AI Elements, which already covers several items marked missing (Sidebar/collapsible shell, Resizable panes, Item rows, Trace for run timelines, Code Block, Message/Message Scroller/Prompt Input for Thread and Composer, Confirmation for HITL gates, Terminal/Test Results for logs and checks). Re-run the inventory against `design-system/manifest.md` before building screens.
+# Alpha MVP — component & interaction inventory (draft 2, shadcn foundation)
 
 Sources: `Alpha MVP Scenario - Overview.pdf` (PRD) and `AAVA-Unified-Inbox_New.html` (layout reference).
-Read from the HTML markup and script; not yet checked against a rendered screenshot.
+Checked against the installed `components/ui`, `components/ai-elements` and `components/patterns` (shadcn/ui + AI Elements). Read from the HTML markup and script; not checked against a rendered screenshot.
+Replaces draft 1 (written against Material UI).
 
-Legend: ✅ available now · 🟡 available, needs a small owner change (extra export / prop) · ❌ missing, owners must build first.
+Legend:
+- ✅ **Available** — use as is (compose from existing components).
+- 🟡 **Owner task, small** — a wrapper/pattern composed from components we already have, or a one-command install. No new design decisions.
+- ❌ **Missing** — needs real component work or a decision.
 
 ## 1. Layout & shell
-| HTML element | Status | Notes |
+| HTML element | Status | Built from |
 |---|---|---|
-| Collapsible left sidebar (228px ↔ 68px icon rail), brand, nav items with count / attention badge | ❌ | `AppShell` has a fixed drawer, no collapse, no counts/badges |
-| "New chat" primary action at top of sidebar | 🟡 | Button ✅, needs a slot in the shell |
-| Profile button + popup menu (Settings, Golden agents, Connected trackers, Sign out) | 🟡 | Menu, MenuItem, Avatar ✅ — compose inside new shell |
-| 3–4 pane master-detail (list · detail · right context pane), mobile "Back" | ❌ | New pattern `MasterDetailLayout` |
-| Right context pane with tabs (Story / Figma / Image / Code / Run), close, "widen" toggle | ❌ | New pattern `SidePanel` |
-| Modal "New task" sheet (prompt, link, attach, Cancel/Start) | ✅ | Dialog + TextField + Button |
+| Collapsible sidebar (full ↔ icon rail), brand, nav, count badges | ✅ | `Sidebar` (`collapsible="icon"`), `SidebarMenuBadge` |
+| "New chat" action, profile popup menu (Settings, Golden agents, Connected trackers, Sign out) | 🟡 | `Button`, `DropdownMenu`, `Avatar`; `AppShell` needs slots for header action, footer/profile and badges |
+| List · detail · right context pane, resizable | 🟡 | `ResizablePanelGroup` — new pattern `MasterDetailLayout` (incl. mobile "Back" via `Sheet`) |
+| Right context pane with tabs (Story / Figma / Image / Code / Run), close, widen | 🟡 | `Tabs`, `ScrollArea`, `Sheet` — new pattern `SidePanel` |
+| New task sheet (prompt, link, attach, Cancel/Start) | ✅ | `Dialog`/`Sheet`, `Field`, `Textarea`, `Input`, `Button` |
 
 ## 2. List (inbox)
-| HTML element | Status | Notes |
+| HTML element | Status | Built from |
 |---|---|---|
-| Date line, large title, greeting box with AI avatar | ✅ | Typography, Alert/Card, Avatar |
-| Inbox tabs with counts (Needs you / Running / Up next …) | ✅ | Tabs + Chip for the count |
-| Section header (name + hint) | ✅ | Typography; owners may wrap as `SectionHeader` |
-| Inbox row: state icon, type label, title, meta, source line (ticket/chat), trailing time, "new" dot | ❌ | New pattern `InboxRow`; MUI `List/ListItemButton` are not exported from `ui` |
-| Up/down reorder buttons on queued rows | 🟡 | IconButton ✅ — reorder interaction is app logic |
+| Date line, title, greeting box with AI avatar | ✅ | text, `Alert`/`Card`, `Avatar` |
+| Inbox tabs with counts | ✅ | `Tabs` + `Badge` |
+| Section header (name + hint) | ✅ | text |
+| Inbox row: state icon, type label, title, meta, source line, trailing time, "new" dot | 🟡 | `Item` family (`ItemMedia`, `ItemContent`, `ItemActions`) — wrap as `InboxRow` |
+| Determinate progress ring on running rows and header chip | ❌ | small `ProgressRing` (shadcn `Progress` is linear; `Spinner` is indeterminate) |
+| Up/down reorder buttons | ✅ | `Button` (reorder logic is app code) |
 | "All caught up" empty state | ✅ | `EmptyState` |
-| Footer "Completed today · N — View all" | ✅ | Typography + Button |
-| "Play" mode: step through everything waiting on you, with Previous / Next / Exit bar | ❌ | New interaction + pattern `PlayBar` |
+| Footer "Completed today · N — View all" | ✅ | text + `Button` |
+| "Play" mode: step through everything one at a time (Previous / Next / Exit) | 🟡 | `ButtonGroup` + `Button` + `Badge` — new interaction pattern `PlayBar`; behaviour needs a one-paragraph spec |
 
-## 3. Detail & HITL cards
-| HTML element | Status | Notes |
+## 3. Detail & HITL (human approval) cards
+| HTML element | Status | Built from |
 |---|---|---|
-| Back link, eyebrow, title, meta with ticket-key link | 🟡 | `PageHeader` lacks eyebrow/back/meta; extend |
-| Header chips (run progress ring, "Code" chip) | 🟡 | Chip + CircularProgress ✅; ring-inside-chip is a small variant |
-| Decision card: label · question · "Why I'm asking" · context chips · one-tap reply chips / action buttons | ❌ | New pattern `DecisionCard` — this is every HITL gate in the PRD (story confirm, plan approval, code review, escalation) |
-| Resolved / "Answer sent — Undo" / "Changes requested" banners | ✅ | Alert with action Button |
-| Segmented tabs in card (Preview / Code / Diff / Tests / Accessibility) | ✅ | Tabs |
-| Diff viewer (file header, +/− lines, line numbers) and read-only code block | ❌ | New component `CodeBlock` / `DiffViewer` |
-| Inline code editor with line gutter, "Comment for AAVA", quick-fix, Save to branch | ❌ | `CodeEditor` — **not required by the PRD** for Alpha; recommend deferring |
-| Rendered preview of the changed UI (PRD step 11) | ❌ | New component `PreviewFrame` (iframe / device frame) |
-| Result checklist (✓ build / unit tests / a11y with result text) | ❌ | New component `CheckList` |
-| Running card: current step, linear progress bar, Pause, "See every step" | 🟡 | Buttons ✅; `LinearProgress` not exported from `ui` |
-| Conversation thread (agent/user bubbles, avatar, author) | ❌ | New pattern `Thread` / `MessageBubble` |
-| Composer (textarea, attach, add link, send, "↵ to send") | ❌ | New pattern `Composer` — needed for the PRD's conversation-based refinement loop |
-| Field list (Type, Status, Assignee, Reporter, Sprint) | 🟡 | `DetailPage` does this at page level; extract a `FieldList` |
-| Context chips (link-style chips with icon + chevron) | ✅ | Chip (clickable) |
+| Back link, eyebrow, title, meta with ticket-key link | 🟡 | `Breadcrumb`/`Button`; `PageHeader` has eyebrow, needs `back` and `meta` |
+| Header chips (run progress, "Code") | 🟡 | `Badge`/`Button` + `ProgressRing` |
+| Approval gate (approve / deny) — story confirm, plan approval | ✅ | `Confirmation` (AI Element) |
+| Question card with one-tap replies | ✅ | `Questionnaire` / `Suggestions` |
+| Escalation gate: Fix manually / Retry / Stop (3 actions) | 🟡 | extend `Confirmation` to N actions |
+| Decision card frame: label · question · "Why I'm asking" · context chips | 🟡 | `Card` + `Item` — thin `DecisionCard` wrapper so every gate looks the same |
+| Resolved / "Answer sent — Undo" / "Changes requested" banners | ✅ | `Alert` + `AlertAction` |
+| Segmented tabs (Preview / Code / Diff / Tests / Accessibility) | ✅ | `Tabs` / `ToggleGroup` |
+| Diff viewer: file header, +/− lines, line numbers, copy | ✅ | `CodeBlock` (`CodeBlockLine` added/removed, `lineNumbers`, header, copy button); optional `DiffView` wrapper taking a unified-diff string |
+| Rendered preview of changed UI (PRD step 11) | ❌ | `PreviewFrame` (bordered iframe + viewport toggle) — not in shadcn |
+| Check results (build, unit tests, a11y) | ✅ | `TestResults`, `Terminal` |
+| Running card: current step, progress bar, Pause, "See every step" | ✅ | `Progress`, `Button` |
+| Conversation thread (agent/user bubbles, avatar, author) | ✅ | `Message`, `MessageAvatar`, `MessageContent`, `Bubble`, `MessageScroller` |
+| Composer (textarea, attach, add link, send, "↵ to send") | 🟡 | `InputGroup` (+ `InputGroupTextarea`, `InputGroupButton`) + `Attachment` — wrap as AI Element `PromptInput` |
+| Field list (Type, Status, Assignee, Reporter, Sprint) | 🟡 | `DetailPage` does this at page level; extract `FieldList` for the side panel |
+| Context chips (link-style with icon) | ✅ | `Badge` / `Button variant="outline"` |
+| Inline code editor with gutter, line comment, quick fix, Save to branch | ❌ | `CodeEditor` — **not required by the PRD**; recommend deferring |
 
 ## 4. Run & audit panel
-| HTML element | Status | Notes |
+| HTML element | Status | Built from |
 |---|---|---|
-| Vertical run timeline: done / current / todo marks, time, expandable evidence bullets | ❌ | New pattern `RunTimeline` (PRD: live status per step) |
-| Activity list (time + text) | ❌ | New component `ActivityList` |
-| "Show full log" drill-down (monospace, scrollable, labelled log region) | ❌ | New component `LogViewer` (PRD: short summary with drill-down) |
-| Tooltips on icon buttons | ✅ | Tooltip |
-| Save/undo confirmations | ✅ | Snackbar / Alert |
+| Vertical run timeline: done / current / todo, time, expandable evidence | 🟡 | `Trace` collapsibles — wrap as `RunTimeline` (AI Element `Task`); `Plan` already covers the plain step list |
+| Activity list (time + text) | 🟡 | `Item` list / `TraceLine` — trivial wrapper `ActivityList` |
+| "Show full log" drill-down (monospace, scrollable) | ✅ | `Terminal` + `CodeBlock` |
+| Tooltips, save confirmations | ✅ | `Tooltip`, `sonner` toast, `Alert` |
 
-## 5. Icons the HTML uses that are not in `components/ui/icons.ts`
-Lock (access), Help-circle (question), Shield-check (approval), Chat bubble (reply/conversation), Eye (review), Check-circle (done), Ticket (tracker source), Person, Sparkle (AAVA avatar), Code `</>`, Paperclip (attach), Figma/frame, Image, Arrow up/down (reorder), Chevron left/right, Panel-collapse (sidebar toggle), List/tasks, Reply-arrow, Sidebar, Play. Needs both Material and Lucide equivalents added to the curated list.
+## 5. Icons
+All icons the HTML uses exist in Lucide (Lock, CircleHelp, ShieldCheck, MessageCircle, Eye, CircleCheck, Ticket, User, Sparkles, Code, Paperclip, Frame/Figma, Image, ArrowUp/Down, ChevronLeft/Right, PanelLeft, ListChecks, Reply, Play). No icon gaps. (Draft 1 listed icon lists to extend; that no longer applies — screens import from `lucide-react` directly.)
 
-## 6. Things the PRD needs that the HTML does not show at all
-| PRD requirement | Status | Needed |
+## 6. What the PRD needs that the HTML does not show
+| PRD requirement | Status | Built from |
 |---|---|---|
-| SSO login + Jira/ADO/repo connection check | 🟡 | FormPage/Card + Chip status ✅; `ConnectionStatus` row recommended |
-| Story ID entry with source auto-detect | ✅ | TextField + Chip |
-| Fetched-story confirmation + "grounded on repo X" status; failed retrieval never silent | 🟡 | Card, Chip, Alert ✅ (compose) |
-| Ranked Agentic Process matches with rationale, steps and HITL gates; browse/search library | ❌ | New pattern `ProcessMatchCard` (selectable card) + search TextField ✅ |
-| Pause / Resume / Kill + node-failure state | 🟡 | Buttons, Dialog ✅ (confirm kill); needs a defined interaction |
-| Guardrail violation shown with reason, blocked vs flagged | ✅ | Alert (warning/error) |
-| Model + version + knowledge-base sources on run record and plan | ✅ | Chip / Typography |
-| Refinement loop counter ("2 of 3") and retry counter (max 3) | ✅ | Chip / Alert |
-| Escalation gate: error logs + attempts, Fix manually / Retry / Stop | ❌ | `DecisionCard` + `LogViewer` |
-| PR handoff: PR link, summary, build/test results, process used, HITL decisions | 🟡 | DetailPage, Table ✅ + `CheckList` |
-| Audit trail table: gate, wait time, decision, reason | ✅ | Table |
-| AAE metrics: tokens, cost, retries, per step / per model; RAG scores | ❌ | `MetricTile` + chart component (no chart library in the system yet) |
-| Session durability (waiting for hours ≠ logged out) | n/a | Backend behaviour; UI needs a "waiting since" indicator → Chip ✅ |
+| SSO login + Jira/ADO/repo connection check | ✅ | `FormPage`/`Card`, `Item` rows + `Badge` status |
+| Story ID entry with source auto-detect | ✅ | `Field`, `InputGroup`, `Badge` |
+| Fetched-story confirmation + "grounded on repo X"; failed retrieval never silent | ✅ | `DetailPage`/`Card`, `Badge`, `Alert`, `Confirmation` |
+| Ranked Agentic Process matches (rationale, steps, HITL gates) + browse/search library | 🟡 | `RadioGroup` + `Card`/`Item`, `Command`/`InputGroup` search — wrap as `ProcessMatchCard` |
+| Pause / Resume / Kill, node-failure state | ✅ | `Button`, `AlertDialog` (confirm kill); interaction rules need a short spec |
+| Guardrail violation with reason, blocked vs flagged | ✅ | `Alert` |
+| Model + version + knowledge-base sources on plan / run record | 🟡 | `Badge`; AI Element `Sources` and `Model Selector` recipes not yet wrapped |
+| Refinement loop counter ("2 of 3") and retry counter (max 3) | ✅ | `Badge`, `QuestionnaireProgress` |
+| Escalation: error logs + attempts | 🟡 | `Terminal` ✅ + AI Element `Stack Trace` (not wrapped) + 3-action `Confirmation` |
+| PR handoff: link, summary, build/test results, process used, HITL decisions | ✅ | `Card`, `Item`, `Button`, `Table`, `TestResults` |
+| Audit trail table: gate, wait time, decision, reason | ✅ | `Table` |
+| AAE metrics (tokens, cost, retries, per step / per model, RAG scores) | 🟡 | `npx shadcn@latest add chart` (available in registry) + `MetricTile` wrapper on `Card` |
+| Session durability (waiting hours ≠ logged out) | ✅ | UI: "waiting since" `Badge` — behaviour is backend |
 
 ## 7. Summary
-- ✅ Available now: ~14 elements (Dialog sheet, Tabs, banners, chips, tables, menus, empty state, guardrail alerts, audit table …).
-- 🟡 Small owner changes: ~9 (export `List`, `LinearProgress`; extend `AppShell`, `PageHeader`; extract `FieldList`; icon additions).
-- ❌ New components / patterns: 16 — `MasterDetailLayout`, `SidePanel`, collapsible `AppShell` rail, `InboxRow`, `DecisionCard`, `DiffViewer`/`CodeBlock`, `CheckList`, `PreviewFrame`, `Thread`, `Composer`, `RunTimeline`, `ActivityList`, `LogViewer`, `PlayBar`, `ProcessMatchCard`, `MetricTile` (+ charts). `CodeEditor` flagged as optional.
+- ✅ **Available now: 28** (was 14 on Material UI).
+- 🟡 **Small owner tasks: 17** — wrappers and patterns composed from components we already have, plus one install (`chart`).
+- ❌ **Missing: 3** — `ProgressRing`, `PreviewFrame`, and `CodeEditor` (recommend deferring; not in the PRD).
+
+## 8. Proposed owner batches (nothing built yet)
+1. **Shell & layout:** extend `AppShell`; `MasterDetailLayout`; `SidePanel`; `PageHeader` back/meta.
+2. **HITL gates — ✅ built (see `/patterns` → HITL gates):** `DecisionCard`; N-action `Confirmation`; `PlayBar`.
+3. **Run & review:** `RunTimeline`, `ActivityList`, `DiffView`, `PreviewFrame`, `ProgressRing`.
+4. **Conversation:** `PromptInput` (composer), `InboxRow`, `FieldList`.
+5. **PRD extras:** `ProcessMatchCard`, `Sources` / `Model Selector` / `Stack Trace` wrappers, `chart` install + `MetricTile`.
+
+## 9. Decisions needed before building screens
+- **Is the Play mode in the draft?** It is in the HTML but not in the PRD.
+- **Metrics screen:** in draft 1, or later?
+- **Escalation gate:** same card as other gates, or its own layout?
+- **`PreviewFrame`:** what does it embed for Alpha — a deployed preview URL?

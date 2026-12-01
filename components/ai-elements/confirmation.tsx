@@ -1,13 +1,22 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 
-// AI Element: Confirmation — a human approval gate (approve / deny) before the agent continues.
+// AI Element: Confirmation — a human decision gate before the agent continues.
 // Built on Item + Button per https://ui.shadcn.com/docs/ai-elements/base/confirmation
+// Pass `actions` for any number of choices (approve / request changes / stop, or
+// fix manually / retry / stop). `onApprove` / `onDeny` remain as a two-button shortcut.
+export interface ConfirmationAction {
+  label: string;
+  onClick: () => void;
+  variant?: ComponentProps<typeof Button>["variant"];
+}
+
 export function Confirmation({
   title,
   description,
   icon,
+  actions,
   onApprove,
   onDeny,
   approveLabel = "Approve",
@@ -16,11 +25,18 @@ export function Confirmation({
   title: string;
   description?: string;
   icon?: ReactNode;
-  onApprove: () => void;
-  onDeny: () => void;
+  actions?: ConfirmationAction[];
+  onApprove?: () => void;
+  onDeny?: () => void;
   approveLabel?: string;
   denyLabel?: string;
 }) {
+  const buttons: ConfirmationAction[] =
+    actions ??
+    [
+      ...(onDeny ? [{ label: denyLabel, onClick: onDeny, variant: "outline" as const }] : []),
+      ...(onApprove ? [{ label: approveLabel, onClick: onApprove }] : []),
+    ];
   return (
     <Item variant="outline" size="sm">
       {icon && <ItemMedia variant="icon">{icon}</ItemMedia>}
@@ -29,12 +45,11 @@ export function Confirmation({
         {description && <ItemDescription>{description}</ItemDescription>}
       </ItemContent>
       <ItemActions>
-        <Button size="sm" variant="outline" onClick={onDeny}>
-          {denyLabel}
-        </Button>
-        <Button size="sm" onClick={onApprove}>
-          {approveLabel}
-        </Button>
+        {buttons.map((b) => (
+          <Button key={b.label} size="sm" variant={b.variant ?? "default"} onClick={b.onClick}>
+            {b.label}
+          </Button>
+        ))}
       </ItemActions>
     </Item>
   );

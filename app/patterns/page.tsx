@@ -1,9 +1,20 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { InboxIcon, PlusIcon, SearchIcon, SettingsIcon, Trash2Icon, ShieldCheckIcon } from "lucide-react";
 import { toast } from "sonner";
-import { AppShell, DetailPage, EmptyState, ErrorState, FormPage, ListPage, PageHeader } from "@/components/patterns";
+import {
+  AppShell,
+  DecisionCard,
+  DetailPage,
+  EmptyState,
+  ErrorState,
+  FormPage,
+  ListPage,
+  PageHeader,
+  PlayBar,
+} from "@/components/patterns";
+import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "@/components/ui/code-block";
 import { Confirmation, Plan, Suggestions, Terminal, TestResults } from "@/components/ai-elements";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -46,6 +57,105 @@ const swatches = [
   ["warning", "bg-warning text-warning-foreground"],
   ["info", "bg-info text-info-foreground"],
 ];
+
+// Reference demo of every HITL gate in the Alpha MVP scenario (sample content only).
+function HitlGates() {
+  const [plan, setPlan] = useState<string>();
+  const [pos, setPos] = useState(1);
+  const total = 4;
+  return (
+    <div className="flex flex-col gap-8">
+      <PlayBar position={pos} total={total} onPrevious={() => setPos((p) => p - 1)} onNext={() => setPos((p) => p + 1)} onExit={() => setPos(1)} />
+
+      <DecisionCard
+        label="Story confirmation"
+        question="Is this the right story?"
+        why="I fetched it from the tracker. Confirm before I continue."
+        waitingSince="waiting 3 min"
+        actions={[
+          { label: "Change story ID", variant: "outline", onClick: () => toast("Change story ID") },
+          { label: "Confirm", onClick: () => toast("Confirmed") },
+        ]}
+      >
+        <Badge variant="secondary">Grounded on repo: sample-repo</Badge>
+      </DecisionCard>
+
+      <DecisionCard
+        label="Plan approval"
+        question="Approve the implementation plan?"
+        why="No code is written until you approve."
+        waitingSince="waiting 25 min"
+        resolved={plan ? { title: `Plan ${plan}`, note: "The agent continues from here.", onUndo: () => setPlan(undefined) } : undefined}
+        actions={[
+          { label: "Reject", variant: "outline", onClick: () => setPlan("rejected") },
+          { label: "Edit", variant: "outline", onClick: () => setPlan("sent back for edits") },
+          { label: "Approve", onClick: () => setPlan("approved") },
+        ]}
+      >
+        <Plan
+          title="Implementation plan"
+          steps={[
+            { title: "Analyse the story", status: "done" },
+            { title: "Design notes", status: "done" },
+            { title: "Implementation plan", status: "done" },
+            { title: "Write code", status: "pending" },
+          ]}
+        />
+      </DecisionCard>
+
+      <DecisionCard
+        label="Code review"
+        question="Ready for your review"
+        why="Build passed on the first attempt; 1 test needs a look."
+        actions={[
+          { label: "Stop", variant: "outline", onClick: () => toast("Stopped") },
+          { label: "Request changes", variant: "outline", onClick: () => toast("Changes requested") },
+          { label: "Approve", onClick: () => toast("Approved") },
+        ]}
+      >
+        <CodeBlock size="sm">
+          <CodeBlockHeader>
+            <CodeBlockTitle>src/example.ts · +2 −1</CodeBlockTitle>
+          </CodeBlockHeader>
+          <CodeBlockContent lineNumbers>
+            <CodeBlockLine>{"function total(items) {"}</CodeBlockLine>
+            <CodeBlockLine variant="removed">{"  return items.length;"}</CodeBlockLine>
+            <CodeBlockLine variant="added">{"  const sum = items.reduce((a, b) => a + b, 0);"}</CodeBlockLine>
+            <CodeBlockLine variant="added">{"  return sum;"}</CodeBlockLine>
+            <CodeBlockLine>{"}"}</CodeBlockLine>
+          </CodeBlockContent>
+        </CodeBlock>
+        <TestResults
+          tests={[
+            { name: "adds items", passed: true },
+            { name: "handles an empty list", passed: false, failure: "Expected 0, received NaN" },
+          ]}
+        />
+      </DecisionCard>
+
+      <DecisionCard
+        label="Escalation"
+        question="Build failed after 3 attempts"
+        why="I reached the retry limit, so it is your call."
+        actions={[
+          { label: "Stop", variant: "outline", onClick: () => toast("Stopped") },
+          { label: "Fix manually", variant: "outline", onClick: () => toast("Fix manually") },
+          { label: "Retry", onClick: () => toast("Retrying") },
+        ]}
+      >
+        <Terminal title="Build exited with code 1 (attempt 3 of 3)" status="error" defaultOpen output={"error: cannot find module 'x'\n  at src/example.ts:1"} />
+      </DecisionCard>
+
+      <DecisionCard
+        label="AAVA is asking"
+        question="Should I create 4 tasks, one per package?"
+        why="Splitting by package keeps each pull request reviewable."
+        replies={["Yes, create 4", "Use one task", "Let me adjust"]}
+        onReply={(r) => toast(r)}
+      />
+    </div>
+  );
+}
 
 export default function PatternsPage() {
   return (
@@ -147,6 +257,10 @@ export default function PatternsPage() {
           />
           <Suggestions items={["Approve", "Request changes", "Stop"]} onPick={(v) => toast(v)} />
         </div>
+      </Section>
+
+      <Section id="hitl" title="HITL gates (DecisionCard, Confirmation, PlayBar)">
+        <HitlGates />
       </Section>
 
       <h2 className="mb-3 text-xl font-semibold">Page patterns</h2>

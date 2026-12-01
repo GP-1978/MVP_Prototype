@@ -9,8 +9,8 @@ Foundation: **shadcn/ui** (Base UI style, Tailwind CSS v4) + **AI Elements** (ht
 |---|---|---|
 | shadcn components | `@/components/ui/<name>` | accordion, alert, alert-dialog, avatar, badge, breadcrumb, button, button-group, card, checkbox, collapsible, command, dialog, dropdown-menu, empty, field, hover-card, input, input-group, item, kbd, label, popover, progress, radio-group, resizable, scroll-area, select, separator, sheet, sidebar, skeleton, sonner (toast), spinner, switch, table, tabs, textarea, toggle, toggle-group, tooltip |
 | AI primitives (shadcn) | `@/components/ui/<name>` | trace, message, message-scroller, bubble, marker, attachment, code-block, questionnaire |
-| AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation`, `Terminal`, `TestResults`, `Suggestions` |
-| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle` |
+| AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation` (any number of actions), `Terminal`, `TestResults`, `Suggestions` |
+| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle`, `DecisionCard`, `PlayBar` |
 | Icons | `lucide-react` (via screens: `import { XIcon } from "lucide-react"`) | one icon library only |
 | Class merging | `@/lib/utils` → `cn()` | |
 
@@ -42,6 +42,8 @@ To re-theme later, change the values in `app/globals.css` — all components fol
 - `DetailPage` — one record, label/value pairs.
 - `FormPage` — create/edit/sign-in; use `Field` + `FieldLabel` + `Input` inside.
 - `EmptyState`, `ErrorState` — standalone states.
+- `DecisionCard` — frame for EVERY human-in-the-loop gate (story confirmation, plan approval, code review, escalation, questions): label, question, "why I'm asking", waiting time, review content, decision buttons or one-tap replies, and an answered banner with Undo.
+- `PlayBar` — step through everything waiting on you, one item at a time (Previous / Next / Exit).
 - `Plan` / `Confirmation` / `Terminal` / `TestResults` / `Suggestions` — agent run steps, human approval gates, build/CI logs, test results, one-click replies.
 
 ## Reference
