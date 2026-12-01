@@ -1,46 +1,51 @@
 # Design system manifest
 
-This is the index Claude reads before generating any UI from a PRD. Everything a screen may use is listed here.
+The index Claude reads before generating any UI from a PRD. Everything a screen may use is listed here.
 
-## Libraries
-| Need | Use | Import |
+Foundation: **shadcn/ui** (Base UI style, Tailwind CSS v4) + **AI Elements** (https://ui.shadcn.com/docs/ai-elements) + **Lucide** icons. Material UI has been removed.
+
+## Where things live
+| Need | Import from | Notes |
 |---|---|---|
-| Material components | MUI | `import { Button, TextField, ... } from "@/components/ui"` (list in `components/ui/mui.ts`) |
-| Tailwind components | Tailwind | `import { tw } from "@/components/ui"` → `<tw.Button>`, `tw.Input`, `tw.Card`, `tw.Badge`, `tw.Alert`, `tw.Skeleton` (`components/ui/tailwind/index.tsx`) |
-| Icons | Material + Lucide | `import { MuiAdd, LucidePlus, ... } from "@/components/ui"` (list in `components/ui/icons.ts`) |
-| Page layouts | Patterns | `import { AppShell, ListPage, DetailPage, FormPage, PageHeader, EmptyState, ErrorState } from "@/components/patterns"` |
-| Class merging | `cn()` | `import { cn } from "@/lib/cn"` |
+| shadcn components | `@/components/ui/<name>` | accordion, alert, alert-dialog, avatar, badge, breadcrumb, button, button-group, card, checkbox, collapsible, command, dialog, dropdown-menu, empty, field, hover-card, input, input-group, item, kbd, label, popover, progress, radio-group, resizable, scroll-area, select, separator, sheet, sidebar, skeleton, sonner (toast), spinner, switch, table, tabs, textarea, toggle, toggle-group, tooltip |
+| AI primitives (shadcn) | `@/components/ui/<name>` | trace, message, message-scroller, bubble, marker, attachment, code-block, questionnaire |
+| AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation`, `Terminal`, `TestResults`, `Suggestions` |
+| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle` |
+| Icons | `lucide-react` (via screens: `import { XIcon } from "lucide-react"`) | one icon library only |
+| Class merging | `@/lib/utils` → `cn()` | |
 
-Pick ONE style per screen: Material (MUI components + Material icons) **or** Tailwind (`tw.*` + Lucide + utility classes). Patterns are Material-based and can host either.
+Adding or changing anything in `components/ui`, `components/ai-elements`, `components/patterns`, `app/globals.css` is an owner task. Add new shadcn components with `npx shadcn@latest add <name>`.
 
-## Tokens (single source: `theme/palette.ts`, `typography.ts`, `components.ts`, `theme.ts`)
-MUI publishes them as `--mui-*` CSS variables; `app/globals.css` maps them to Tailwind names. Same value in both worlds.
+## AI Elements not yet wrapped (recipes exist; build from the primitives)
+Chain of Thought, Chat, Checkpoint, Context, File Tree, Inline Citation, Message, Model Selector, Prompt Input, Queue, Reasoning, Sources, Stack Trace, Subagent, Task, Tool. Each is a composition of the primitives above — see `https://ui.shadcn.com/docs/ai-elements/base/<name>`. Ask the owners to add the wrapper to `components/ai-elements` before using it in a screen.
 
-| Token | MUI (`sx`) | Tailwind class |
-|---|---|---|
-| Primary / on-primary | `primary.main` / `primary.contrastText` | `bg-primary` `text-primary-foreground` |
-| Secondary | `secondary.main` | `bg-secondary` |
-| Error | `error.main` | `bg-destructive` `text-destructive` |
-| Success / warning / info | `success.main` … | `text-success` `text-warning` `text-info` |
-| Page / surface | `background.default` / `background.paper` | `bg-background` / `bg-card` |
-| Text / muted text | `text.primary` / `text.secondary` | `text-foreground` / `text-muted-foreground` |
-| Border | `divider` | `border-border` |
-| Radius | `borderRadius: 1` | `rounded-md` (`-sm`, `-lg`) |
-| Spacing | `sx={{ p: 2 }}` (8px unit) | `p-4` (Tailwind scale) |
-| Font | theme typography | `font-sans`, `font-mono` |
+## Tokens (single source: `app/globals.css`, `:root` and `.dark`)
+| Token | Tailwind class |
+|---|---|
+| Page / surface | `bg-background` `text-foreground` / `bg-card` |
+| Primary / on-primary | `bg-primary` `text-primary-foreground` |
+| Secondary, muted, accent | `bg-secondary` `bg-muted` `bg-accent` |
+| Muted text | `text-muted-foreground` |
+| Destructive | `bg-destructive` `text-destructive` |
+| Success / warning / info | `bg-success` `bg-warning` `bg-info` (+ `-foreground`) |
+| Border / input / focus ring | `border-border` `border-input` `ring-ring` |
+| Radius | `rounded-md` `rounded-lg` `rounded-xl` (from `--radius`) |
+| Font | `font-sans` `font-mono` (Geist) |
+| Sidebar | `bg-sidebar` `text-sidebar-foreground` … |
 
-Light/dark: automatic (follows system) with a toggle in `AppShell` (`ThemeToggle`). Tokens flip in both libraries; never write dark-specific colours.
+To re-theme later, change the values in `app/globals.css` — all components follow. Light/dark: automatic (system) with a toggle in `AppShell`; never write dark-specific colours in screens.
 
 ## Patterns → when to use
-- `AppShell` — wraps every screen with navigation (pass `nav`).
-- `PageHeader` — title, subtitle, primary actions.
-- `ListPage` — collections (handles loading / empty / error).
+- `AppShell` — wraps every screen (collapsible sidebar + top bar); pass `nav`.
+- `PageHeader` — title, subtitle, eyebrow, actions.
+- `ListPage` — collections (loading / empty / error built in).
 - `DetailPage` — one record, label/value pairs.
-- `FormPage` — create/edit/sign-in (handles submitting, error, success).
+- `FormPage` — create/edit/sign-in; use `Field` + `FieldLabel` + `Input` inside.
 - `EmptyState`, `ErrorState` — standalone states.
+- `Plan` / `Confirmation` / `Terminal` / `TestResults` / `Suggestions` — agent run steps, human approval gates, build/CI logs, test results, one-click replies.
 
 ## Reference
-Run `npm run dev` → `/patterns` shows every token, icon, component and pattern.
+`npm run dev` → `/patterns` shows every token, component, AI element and pattern.
 
 ## Not yet provided
-Brand colours/fonts (placeholders in `theme/palette.ts`), product data, PRD. No mock-data folder or flows exist by design — screens are created from the PRD.
+Brand colours/fonts (default neutral theme), product data, PRD content. No mock-data folder or flows by design.
