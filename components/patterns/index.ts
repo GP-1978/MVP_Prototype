@@ -8,3 +8,7 @@ export * from "./ErrorState";
 export * from "./ThemeToggle";
 export * from "./DecisionCard";
 export * from "./PlayBar";
+export * from "./ProfileMenu";
+export * from "./SidePanel";
+export * from "./MasterDetailLayout";
+export * from "./WorkspaceLayout";

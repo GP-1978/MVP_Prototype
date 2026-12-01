@@ -11,9 +11,13 @@ import {
   ErrorState,
   FormPage,
   ListPage,
+  MasterDetailLayout,
   PageHeader,
   PlayBar,
+  ProfileMenu,
+  SidePanel,
 } from "@/components/patterns";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item";
 import { CodeBlock, CodeBlockContent, CodeBlockHeader, CodeBlockLine, CodeBlockTitle } from "@/components/ui/code-block";
 import { Confirmation, Plan, Suggestions, Terminal, TestResults } from "@/components/ai-elements";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -157,9 +161,76 @@ function HitlGates() {
   );
 }
 
+// Reference demo of MasterDetailLayout + SidePanel + PageHeader back/meta (sample content only).
+const demoItems = ["First item", "Second item", "Third item"];
+function ShellDemo() {
+  const [selected, setSelected] = useState<number>();
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [wide, setWide] = useState(false);
+  return (
+    <div className="flex h-112 flex-col overflow-hidden rounded-lg border">
+      <div className="flex items-center justify-end gap-2 border-b px-3 py-2">
+        <Button variant="outline" size="sm" onClick={() => setPanelOpen((o) => !o)}>
+          {panelOpen ? "Hide context panel" : "Show context panel"}
+        </Button>
+      </div>
+      <MasterDetailLayout
+        showDetail={selected !== undefined}
+        panelOpen={panelOpen}
+        onPanelOpenChange={setPanelOpen}
+        list={
+          <ItemGroup className="p-2">
+            {demoItems.map((t, i) => (
+              <Item key={t} variant={selected === i ? "muted" : "default"} size="sm" render={<button type="button" onClick={() => setSelected(i)} />}>
+                <ItemContent>
+                  <ItemTitle>{t}</ItemTitle>
+                  <ItemDescription>Short description</ItemDescription>
+                </ItemContent>
+              </Item>
+            ))}
+          </ItemGroup>
+        }
+        detail={
+          <div className="p-4">
+            {selected === undefined ? (
+              <EmptyState title="Select an item" description="Pick something from the list." />
+            ) : (
+              <PageHeader
+                back={{ label: "Back", onClick: () => setSelected(undefined) }}
+                eyebrow="Item"
+                title={demoItems[selected]}
+                meta={<><Button variant="link" size="sm" className="h-auto p-0" onClick={() => setPanelOpen(true)}>KEY-123</Button> · Tracker</>}
+              />
+            )}
+          </div>
+        }
+        panel={
+          <SidePanel
+            eyebrow="Context"
+            title="Details"
+            meta="Right-hand pane"
+            wide={wide}
+            onToggleWide={() => setWide((w) => !w)}
+            onClose={() => setPanelOpen(false)}
+            tabs={[
+              { value: "story", label: "Story", content: <p className="text-sm text-muted-foreground">Ticket details go here.</p> },
+              { value: "code", label: "Code", content: <p className="text-sm text-muted-foreground">Changed files go here.</p> },
+              { value: "run", label: "Run", content: <p className="text-sm text-muted-foreground">Run steps go here.</p> },
+            ]}
+          />
+        }
+      />
+    </div>
+  );
+}
+
 export default function PatternsPage() {
   return (
-    <AppShell>
+    <AppShell
+      nav={[{ label: "Design system", href: "/patterns", badge: 3 }]}
+      headerAction={<Button variant="outline" size="sm"><PlusIcon /> <span className="group-data-[collapsible=icon]:hidden">New chat</span></Button>}
+      footer={<ProfileMenu name="Your Name" items={[{ label: "Settings", onSelect: () => toast("Settings") }, { label: "Sign out", onSelect: () => toast("Signed out"), separated: true }]} />}
+    >
       <PageHeader
         title="Design system"
         subtitle="shadcn/ui + AI Elements. Tokens, components, AI patterns and page patterns. Toggle light/dark in the top bar."
@@ -261,6 +332,13 @@ export default function PatternsPage() {
 
       <Section id="hitl" title="HITL gates (DecisionCard, Confirmation, PlayBar)">
         <HitlGates />
+      </Section>
+
+      <Section id="shell" title="Shell & layout (AppShell slots, MasterDetailLayout, SidePanel, ProfileMenu)">
+        <p className="mb-4 text-sm text-muted-foreground">
+          The sidebar on this page shows the AppShell slots: nav badge, header action (New chat) and the profile menu footer. Below: a resizable list, detail and context pane.
+        </p>
+        <ShellDemo />
       </Section>
 
       <h2 className="mb-3 text-xl font-semibold">Page patterns</h2>

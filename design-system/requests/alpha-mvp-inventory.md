@@ -86,7 +86,7 @@ All icons the HTML uses exist in Lucide (Lock, CircleHelp, ShieldCheck, MessageC
 - ❌ **Missing: 3** — `ProgressRing`, `PreviewFrame`, and `CodeEditor` (recommend deferring; not in the PRD).
 
 ## 8. Proposed owner batches (nothing built yet)
-1. **Shell & layout:** extend `AppShell`; `MasterDetailLayout`; `SidePanel`; `PageHeader` back/meta.
+1. **Shell & layout — ✅ built (see `/patterns` → Shell & layout):** `AppShell` slots (badge, header action, footer, top-bar actions, full-height mode); `ProfileMenu`; `MasterDetailLayout`; `SidePanel`; `WorkspaceLayout` (sidebar + inbox + conversation + context panel, reference at `/patterns/workspace`); `PageHeader` back/meta.
 2. **HITL gates — ✅ built (see `/patterns` → HITL gates):** `DecisionCard`; N-action `Confirmation`; `PlayBar`.
 3. **Run & review:** `RunTimeline`, `ActivityList`, `DiffView`, `PreviewFrame`, `ProgressRing`.
 4. **Conversation:** `PromptInput` (composer), `InboxRow`, `FieldList`.

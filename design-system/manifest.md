@@ -10,7 +10,7 @@ Foundation: **shadcn/ui** (Base UI style, Tailwind CSS v4) + **AI Elements** (ht
 | shadcn components | `@/components/ui/<name>` | accordion, alert, alert-dialog, avatar, badge, breadcrumb, button, button-group, card, checkbox, collapsible, command, dialog, dropdown-menu, empty, field, hover-card, input, input-group, item, kbd, label, popover, progress, radio-group, resizable, scroll-area, select, separator, sheet, sidebar, skeleton, sonner (toast), spinner, switch, table, tabs, textarea, toggle, toggle-group, tooltip |
 | AI primitives (shadcn) | `@/components/ui/<name>` | trace, message, message-scroller, bubble, marker, attachment, code-block, questionnaire |
 | AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation` (any number of actions), `Terminal`, `TestResults`, `Suggestions` |
-| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle`, `DecisionCard`, `PlayBar` |
+| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle`, `DecisionCard`, `PlayBar`, `ProfileMenu`, `SidePanel`, `MasterDetailLayout`, `WorkspaceLayout` |
 | Icons | `lucide-react` (via screens: `import { XIcon } from "lucide-react"`) | one icon library only |
 | Class merging | `@/lib/utils` → `cn()` | |
 
@@ -36,8 +36,12 @@ Chain of Thought, Chat, Checkpoint, Context, File Tree, Inline Citation, Message
 To re-theme later, change the values in `app/globals.css` — all components follow. Light/dark: automatic (system) with a toggle in `AppShell`; never write dark-specific colours in screens.
 
 ## Patterns → when to use
-- `AppShell` — wraps every screen (collapsible sidebar + top bar); pass `nav`.
-- `PageHeader` — title, subtitle, eyebrow, actions.
+- `AppShell` — wraps every screen (collapsible sidebar + top bar); pass `nav` (items can carry a `badge` pill or a muted `count`, and work as links or in-page buttons via `onClick`/`active`), `appMark`, `topBar={false}` (collapse button and theme toggle move into the sidebar brand row), `headerAction` (e.g. New chat), `footer` (e.g. `ProfileMenu`), `topBarActions`; set `padded={false}` for full-height layouts.
+- `WorkspaceLayout` — the four-shell product frame, structure only (pass any content into each slot): **1. collapsible sidebar** (`shell`: `appName`, `appMark`, `sidebarContent` or `nav`, `headerAction`, `footer`) | **2. inbox/list** (`list`) | **3. conversation/detail** (`detail`) | **4. collapsible context panel** (`panel`, e.g. `SidePanel`). Responsive: ≥768px all four cells side by side (the three panels are resizable; the context cell collapses via `panelOpen`); <768px one cell at a time — inbox, conversation (`showDetail`) or the context cell full-screen — and the sidebar is off-canvas with a slim top bar. The context cell is never a drawer. Live reference with empty shells: `/patterns/workspace`.
+- `MasterDetailLayout` — list | detail | optional context pane, resizable on desktop; one pane at a time on small screens (drive with `showDetail`), context pane becomes a sheet. Use inside `<AppShell padded={false}>`.
+- `SidePanel` — the collapsible context pane: header (eyebrow, title, meta, close, widen) plus `children`, or `tabs` across the top. Pass it as `MasterDetailLayout`'s `panel`.
+- `ProfileMenu` — avatar + name with a menu (Settings, Sign out …) for AppShell's `footer`.
+- `PageHeader` — title, subtitle, eyebrow, `meta` line (e.g. ticket key · source), `back` link, actions.
 - `ListPage` — collections (loading / empty / error built in).
 - `DetailPage` — one record, label/value pairs.
 - `FormPage` — create/edit/sign-in; use `Field` + `FieldLabel` + `Input` inside.
