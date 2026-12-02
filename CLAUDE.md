@@ -8,13 +8,15 @@ Stack: Next.js App Router, TypeScript, **shadcn/ui (Base UI style) + AI Elements
 - Build screens ONLY from `@/components/ui/*`, `@/components/ai-elements` and `@/components/patterns`.
 - Start every screen from a pattern (ListPage, DetailPage, FormPage, AppShell...).
 - Use ONLY token classes: `bg-primary`, `text-muted-foreground`, `border-border`, `rounded-lg`, Tailwind spacing scale.
-- Icons: `lucide-react` only.
+- Icons: `lucide-react` only. 16px by default; 14px only inside xs controls and text-xs captions. Never size icons by hand to be bigger.
+- Use the shared type roles and spacing tiers in `lib/ui-tokens.ts`; related components use the same role.
 - Put screens in `app/<route>/page.tsx`.
 - Every screen handles loading, empty, error and success states.
-- Accessibility: labels on all inputs (`Field` + `FieldLabel`), visible focus, WCAG AA contrast. Works in light and dark.
+- Accessibility: labels on all inputs (`Field` + `FieldLabel`), visible focus, **WCAG 2.2 AA contrast in light and dark** (rules and checks in `design-system/accessibility.md`). Run `npm run check:contrast` after changing any colour token.
 - When given a PRD, use `/build-from-prd`.
 
 ## Never
+- Never fade text or icons with opacity (`opacity-50`, `text-muted-foreground/70`) and never use `border-border` as a form control's boundary (use `border-input`): both break AA contrast.
 - Never hard-code colours (#hex, rgb, oklch) or Tailwind palette classes (`bg-blue-500`), or arbitrary pixel values (`w-[437px]`).
 - Never import Material UI / other UI libraries.
 - Never create/modify anything in `components/ui`, `components/ai-elements`, `components/patterns`, `app/globals.css`, `design-system/` — ask the design-system owners.

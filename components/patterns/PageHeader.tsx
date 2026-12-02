@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ChevronLeftIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { text } from "@/lib/ui-tokens";
 
 export interface PageHeaderProps {
   title: string;
@@ -23,8 +24,8 @@ export function PageHeader({ title, subtitle, eyebrow, meta, back, actions }: Pa
       )}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          {eyebrow && <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">{eyebrow}</p>}
-          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+          {eyebrow && <p className={`mb-1 ${text.eyebrow}`}>{eyebrow}</p>}
+          <h1 className={text.pageTitle}>{title}</h1>
           {meta && <div className="mt-1 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">{meta}</div>}
           {subtitle && <p className="mt-1 text-muted-foreground">{subtitle}</p>}
         </div>

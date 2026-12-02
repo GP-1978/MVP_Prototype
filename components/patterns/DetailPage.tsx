@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "./PageHeader";
 import { ErrorState } from "./ErrorState";
+import { FieldList } from "./FieldList";
 
 export interface DetailField {
   label: string;
@@ -29,14 +30,7 @@ export function DetailPage({ title, subtitle, actions, fields, loading, error, o
     body = (
       <Card>
         <CardContent>
-          <dl className="flex flex-col gap-4">
-            {fields.map((f) => (
-              <div key={f.label} className="flex flex-col gap-0.5">
-                <dt className="text-sm text-muted-foreground">{f.label}</dt>
-                <dd className="break-words">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <FieldList fields={fields} layout="inline" />
         </CardContent>
       </Card>
     );

@@ -89,7 +89,7 @@ All icons the HTML uses exist in Lucide (Lock, CircleHelp, ShieldCheck, MessageC
 1. **Shell & layout — ✅ built (see `/patterns` → Shell & layout):** `AppShell` slots (badge, header action, footer, top-bar actions, full-height mode); `ProfileMenu`; `MasterDetailLayout`; `SidePanel`; `WorkspaceLayout` (sidebar + inbox + conversation + context panel, reference at `/patterns/workspace`); `PageHeader` back/meta.
 2. **HITL gates — ✅ built (see `/patterns` → HITL gates):** `DecisionCard`; N-action `Confirmation`; `PlayBar`.
 3. **Run & review — ✅ built (see `/patterns` → Run & review):** `RunTimeline`, `ActivityList`, `DiffView`, `PreviewFrame` (iframe of a preview URL), `ProgressRing`.
-4. **Conversation:** `PromptInput` (composer), `InboxRow`, `FieldList`.
+4. **Conversation — ✅ built (see `/patterns` → Conversation):** `PromptInput` (composer), `InboxRow`, `FieldList`.
 5. **PRD extras:** `ProcessMatchCard`, `Sources` / `Model Selector` / `Stack Trace` wrappers, `chart` install + `MetricTile`.
 
 ## 9. Decisions needed before building screens

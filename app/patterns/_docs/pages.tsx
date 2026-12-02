@@ -1,0 +1,63 @@
+import type { ReactNode } from "react";
+import { ButtonDoc, BadgeAvatarDoc, FeedbackDoc, FormControlsDoc, TabsDoc } from "./basics";
+import { ConfirmationDoc, PlanDoc, SuggestionsDoc, TerminalDoc, TestResultsDoc } from "./ai";
+import { IconsDoc, SpacingDoc, TokensDoc } from "./foundations";
+import {
+  ActivityListDoc,
+  DecisionCardDoc,
+  DetailPageDoc,
+  DiffViewDoc,
+  FieldListDoc,
+  FormPageDoc,
+  InboxRowDoc,
+  ListPageDoc,
+  MasterDetailDoc,
+  PreviewFrameDoc,
+  ProgressRingDoc,
+  PromptInputDoc,
+  RunTimelineDoc,
+  StatesDoc,
+} from "./generated";
+import { AppShellDoc, PageHeaderDoc, PlayBarDoc, ProfileMenuDoc, SidePanelDoc, WorkspaceLayoutDoc } from "./workflow";
+
+// slug → demo content. Keep in step with nav.ts.
+export const pages: Record<string, () => ReactNode> = {
+  tokens: () => <TokensDoc />,
+  icons: () => <IconsDoc />,
+  spacing: () => <SpacingDoc />,
+
+  button: () => <ButtonDoc />,
+  "form-controls": () => <FormControlsDoc />,
+  tabs: () => <TabsDoc />,
+  "badge-avatar": () => <BadgeAvatarDoc />,
+  feedback: () => <FeedbackDoc />,
+  "progress-ring": () => <ProgressRingDoc />,
+
+  "prompt-input": () => <PromptInputDoc />,
+  plan: () => <PlanDoc />,
+  "run-timeline": () => <RunTimelineDoc />,
+  confirmation: () => <ConfirmationDoc />,
+  suggestions: () => <SuggestionsDoc />,
+  terminal: () => <TerminalDoc />,
+  "test-results": () => <TestResultsDoc />,
+  "diff-view": () => <DiffViewDoc />,
+
+  "app-shell": () => <AppShellDoc />,
+  "workspace-layout": () => <WorkspaceLayoutDoc />,
+  "master-detail": () => <MasterDetailDoc />,
+  "side-panel": () => <SidePanelDoc />,
+  "page-header": () => <PageHeaderDoc />,
+  "profile-menu": () => <ProfileMenuDoc />,
+
+  "list-page": () => <ListPageDoc />,
+  "detail-page": () => <DetailPageDoc />,
+  "field-list": () => <FieldListDoc />,
+  "form-page": () => <FormPageDoc />,
+  "empty-error": () => <StatesDoc />,
+
+  "inbox-row": () => <InboxRowDoc />,
+  "decision-card": () => <DecisionCardDoc />,
+  "play-bar": () => <PlayBarDoc />,
+  "activity-list": () => <ActivityListDoc />,
+  "preview-frame": () => <PreviewFrameDoc />,
+};

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Suggestions } from "@/components/ai-elements/suggestion";
 import type { ConfirmationAction } from "@/components/ai-elements/confirmation";
+import { text } from "@/lib/ui-tokens";
 
 // Pattern: DecisionCard — the frame for EVERY human-in-the-loop gate (story confirmation,
 // plan approval, code review, escalation, questions, access requests). One look for all gates.
@@ -60,7 +61,7 @@ export function DecisionCard({
       <Card>
         <CardContent className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+            <p className={text.eyebrow}>{label}</p>
             {waitingSince && !resolved && (
               <Badge variant="outline">
                 <ClockIcon /> {waitingSince}

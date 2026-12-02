@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Maximize2Icon, Minimize2Icon, XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { text } from "@/lib/ui-tokens";
 
 // Pattern: SidePanel — the right-hand collapsible context pane.
 // Header (eyebrow, title, meta) with close and optional widen, then content.
@@ -34,8 +35,8 @@ function Header({ eyebrow, title, meta, onClose, wide, onToggleWide }: Pick<Side
   return (
     <div className="flex items-start justify-between gap-2 px-4 pb-3 pt-3">
       <div className="min-w-0">
-        {eyebrow && <p className="text-sm text-muted-foreground">{eyebrow}</p>}
-        <h2 className="truncate text-lg font-semibold">{title}</h2>
+        {eyebrow && <p className={text.eyebrow}>{eyebrow}</p>}
+        <h2 className={`truncate ${text.sectionTitle}`}>{title}</h2>
         {meta && <p className="text-sm text-muted-foreground">{meta}</p>}
       </div>
       <div className="flex shrink-0">

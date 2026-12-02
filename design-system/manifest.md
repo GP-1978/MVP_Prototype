@@ -10,8 +10,8 @@ Foundation: **shadcn/ui** (Base UI style, Tailwind CSS v4) + **AI Elements** (ht
 | shadcn components | `@/components/ui/<name>` | accordion, alert, alert-dialog, avatar, badge, breadcrumb, button, button-group, card, checkbox, collapsible, command, dialog, dropdown-menu, empty, field, hover-card, input, input-group, item, kbd, label, popover, progress, radio-group, resizable, scroll-area, select, separator, sheet, sidebar, skeleton, sonner (toast), spinner, switch, table, tabs, textarea, toggle, toggle-group, tooltip |
 | Custom UI atom | `@/components/ui/progress-ring` | `ProgressRing` (determinate circular progress) |
 | AI primitives (shadcn) | `@/components/ui/<name>` | trace, message, message-scroller, bubble, marker, attachment, code-block, questionnaire |
-| AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation` (any number of actions), `Terminal`, `TestResults`, `Suggestions`, `RunTimeline`, `DiffView` |
-| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle`, `DecisionCard`, `PlayBar`, `ProfileMenu`, `SidePanel`, `MasterDetailLayout`, `WorkspaceLayout`, `ActivityList`, `PreviewFrame` |
+| AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation` (any number of actions), `Terminal`, `TestResults`, `Suggestions`, `RunTimeline`, `DiffView`, `PromptInput` |
+| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle`, `DecisionCard`, `PlayBar`, `ProfileMenu`, `SidePanel`, `MasterDetailLayout`, `WorkspaceLayout`, `ActivityList`, `PreviewFrame`, `InboxRow`, `FieldList` |
 | Icons | `lucide-react` (via screens: `import { XIcon } from "lucide-react"`) | one icon library only |
 | Class merging | `@/lib/utils` → `cn()` | |
 
@@ -54,10 +54,21 @@ To re-theme later, change the values in `app/globals.css` — all components fol
 - `DiffView` — a code change from a unified-diff string, like the VS Code diff editor. Two layouts with a toggle in the header: **side by side** (horizontal, original left / modified right, filler cells for missing lines) and **inline** (vertical, removed lines above added). Line numbers, +/− signs, word-level highlights, "N unchanged lines hidden" bars between hunks, previous/next change with counter, A/M/D status badge, copy. Props: `mode` / `defaultMode` (`split` | `inline`; defaults to inline on phones), `originalLabel`, `modifiedLabel`. No syntax colouring.
 - `PreviewFrame` — rendered UI of a change in a framed iframe (`src` URL) with desktop/tablet/phone switch and "open in new tab"; empty state when no `src`.
 - `ProgressRing` — determinate circular progress (`value` 0–100, `size` sm 16px · md 24px · lg 32px) for chips, rows and headers.
+- `InboxRow` — one row of the inbox/list panel. `status` (access, question, approval, reply, review, running, queued, done) picks the icon and type label so every row of a kind looks the same; plus title, meta, source line (ticket/chat), trailing time, new dot, selected state, running ring (`progress`), queue `position` and move up/down. Put rows in an `ItemGroup`.
+- `FieldList` — label/value pairs (`stacked` for narrow panels, `inline` for wider). `DetailPage` uses it.
+- `PromptInput` — the message composer, laid out like Claude: text field on top; below it ONE **+** button on the left (menu: Add files or photos, your own `menuItems`, and a **Connectors** submenu with a connected checklist — new add-ons stack under the +), and **model selector** + **mic** + **send** on the right. Hover any icon for an explainer tooltip. All extras optional (`allowAttachments`, `menuItems`, `connectors`, `models`, `voice`). Enter sends, Shift+Enter new line. Button states: *send* is inactive when empty (muted, does nothing; the bar stays enabled), active with text/files (filled), becomes **Stop** while `submitting`, and disabled only with the whole bar (`disabled`). *Mic* is idle / listening (red, pulsing) / disabled when unsupported. `voice` uses the browser speech engine (`hooks/use-speech-to-text.ts`) or accepts controlled state.
 - `Plan` / `Confirmation` / `Terminal` / `TestResults` / `Suggestions` — agent run steps, human approval gates, build/CI logs, test results, one-click replies.
 
-## Reference
-`npm run dev` → `/patterns` shows every token, component, AI element and pattern.
+## Visual standards (apply to every component and screen; live examples at `/patterns/spacing` and `/patterns/icons`)
+- **Icons:** Lucide only. **16px (`size-4`) everywhere**, including `sm` buttons, toggles, menu items, row leading icons, tabs, alerts. **14px (`size-3.5`) only** inside `xs` controls and `text-xs` captions (badges, source lines, copy buttons). 24px and 32px are for rings and illustrations, never inside a control; in a row use `ProgressRing size="sm"` so it matches the other icons.
+- **Type roles** (`lib/ui-tokens.ts` → `text`): pageTitle, sectionTitle, groupTitle, itemTitle, body, meta, caption, eyebrow. Related components use the same role.
+- **Spacing tiers** (`space`): tight `gap-2 p-3`, default `gap-4 p-4`, roomy `gap-6 p-6`. Nothing in between.
+
+## Accessibility (WCAG 2.2 AA, light and dark)
+Text 4.5:1, icons and control borders 3:1, focus ring 3:1. Tokens are tuned so every pair passes; `npm run check:contrast` verifies them and `scripts/contrast-scan.js` verifies the rendered pages. Never fade text or icons with opacity; use `border-input` (not `border-border`) for control boundaries. Details and the full rule list: `design-system/accessibility.md`.
+
+## Docs site
+`npm run dev` → `/patterns` is a Storybook-style site: grouped sidebar (Foundations, Components, AI elements, Layout, Pages & states, Workflow), **one component = one navigation entry = one page** (`/patterns/<slug>`), each with its variations, sizes and states. To document a component: add an entry in `app/patterns/_docs/nav.ts`, write its demo in a `_docs` module, and map the slug in `app/patterns/_docs/pages.tsx`. `/patterns/workspace` is the full-screen four-cell shell.
 
 ## Not yet provided
 Brand colours/fonts (default neutral theme), product data, PRD content. No mock-data folder or flows by design.

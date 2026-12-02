@@ -309,7 +309,7 @@ export function DiffView({ file, diff, mode, defaultMode, onModeChange, original
             <Rows2Icon />
           </ToggleGroupItem>
         </ToggleGroup>
-        <CodeBlockCopyButton value={diff} aria-label="Copy diff" />
+        <CodeBlockCopyButton value={diff} size="icon-sm" aria-label="Copy diff" />
       </div>
       {body}
     </div>

@@ -8,3 +8,4 @@ export * from "./test-results";
 export * from "./suggestion";
 export * from "./run-timeline";
 export * from "./diff-view";
+export * from "./prompt-input";
