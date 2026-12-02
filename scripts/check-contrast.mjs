@@ -76,6 +76,10 @@ function check(mode, t) {
     T(`${n} text / ${n} 15% tint`, c, col(n, bg, 0.15));
     T(`${n}-foreground / ${n}`, col(`${n}-foreground`), c);
   }
+  for (let i = 1; i <= 5; i++) {
+    T(`chart-${i} / background [3:1]`, col(`chart-${i}`), bg, 3);
+    T(`chart-${i} / card [3:1]`, col(`chart-${i}`), card, 3);
+  }
   T("input (control border) / background [3:1]", col("input", bg), bg, 3);
   T("input (control border) / card [3:1]", col("input", card), card, 3);
   T("ring (focus indicator) / background [3:1]", col("ring"), bg, 3);

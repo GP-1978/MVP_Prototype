@@ -18,6 +18,7 @@ Every component and screen built on this system must meet WCAG 2.2 AA in **light
 - **Never fade text with opacity** (`opacity-60`, `text-foreground/50`, `text-muted-foreground/70`). Use `text-muted-foreground`.
 - **Never use `border-border` for a control boundary**: use `border-input`.
 - **Status text on a tint** (`text-success` on `bg-success/10`) is safe; custom tints other than 10–15% are not, so check them.
+- **Charts:** series use `--chart-1…5` (each 3:1 or better on the page, light and dark; checked by `npm run check:contrast`). Always provide the legend, the tooltip and the data as a table; never separate series by colour alone. Metric changes are an arrow plus words.
 - **No colour-only meaning**: pair colour with an icon or text (the Diff view uses +/− signs, Plan uses icons).
 - **Animation never changes colour or opacity of text or icons** (use a separate decorative dot, as the listening mic does).
 - On a dark-mode token that holds light text on a coloured fill, use its `-foreground` token (`bg-destructive text-destructive-foreground`), not `text-white`.

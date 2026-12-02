@@ -41,6 +41,9 @@ export const docsNav: DocGroup[] = [
       { slug: "terminal", title: "Terminal", description: "A command's output, for build and CI logs." },
       { slug: "test-results", title: "Test results", description: "A test run with its failures." },
       { slug: "diff-view", title: "Diff view", description: "A code change, side by side or inline, like the VS Code diff editor." },
+      { slug: "sources", title: "Sources", description: "The knowledge-base sources an answer was grounded on, and retrieval failures." },
+      { slug: "stack-trace", title: "Stack trace", description: "A failed step with its stack frames, for the escalation gate." },
+      { slug: "model-badge", title: "Model badge", description: "The model and version a step or run used." },
     ],
   },
   {
@@ -72,6 +75,14 @@ export const docsNav: DocGroup[] = [
       { slug: "play-bar", title: "Play bar", description: "Step through waiting items one at a time." },
       { slug: "activity-list", title: "Activity list", description: "A newest-first log, one line each." },
       { slug: "preview-frame", title: "Preview frame", description: "A rendered preview with a desktop, tablet and phone switch." },
+      { slug: "process-match-card", title: "Process match card", description: "A ranked agentic-process match with its steps and approval gates." },
+    ],
+  },
+  {
+    group: "Data",
+    items: [
+      { slug: "metric-tile", title: "Metric tile", description: "One number with its label and change, for run and cost metrics." },
+      { slug: "chart", title: "Chart", description: "Bar and line charts on the chart tokens, with a legend, tooltip and data table." },
     ],
   },
 ];

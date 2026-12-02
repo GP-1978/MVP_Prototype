@@ -16,3 +16,5 @@ export * from "./ActivityList";
 export * from "./PreviewFrame";
 export * from "./InboxRow";
 export * from "./FieldList";
+export * from "./ProcessMatchCard";
+export * from "./MetricTile";

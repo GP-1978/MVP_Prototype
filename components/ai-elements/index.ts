@@ -9,3 +9,6 @@ export * from "./suggestion";
 export * from "./run-timeline";
 export * from "./diff-view";
 export * from "./prompt-input";
+export * from "./sources";
+export * from "./stack-trace";
+export * from "./model-badge";

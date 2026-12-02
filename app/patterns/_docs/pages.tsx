@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ButtonDoc, BadgeAvatarDoc, FeedbackDoc, FormControlsDoc, TabsDoc } from "./basics";
 import { ConfirmationDoc, PlanDoc, SuggestionsDoc, TerminalDoc, TestResultsDoc } from "./ai";
+import { ChartDoc, MetricTileDoc, ModelBadgeDoc, ProcessMatchCardDoc, SourcesDoc, StackTraceDoc } from "./extras";
 import { IconsDoc, SpacingDoc, TokensDoc } from "./foundations";
 import {
   ActivityListDoc,
@@ -41,6 +42,9 @@ export const pages: Record<string, () => ReactNode> = {
   terminal: () => <TerminalDoc />,
   "test-results": () => <TestResultsDoc />,
   "diff-view": () => <DiffViewDoc />,
+  sources: () => <SourcesDoc />,
+  "stack-trace": () => <StackTraceDoc />,
+  "model-badge": () => <ModelBadgeDoc />,
 
   "app-shell": () => <AppShellDoc />,
   "workspace-layout": () => <WorkspaceLayoutDoc />,
@@ -60,4 +64,8 @@ export const pages: Record<string, () => ReactNode> = {
   "play-bar": () => <PlayBarDoc />,
   "activity-list": () => <ActivityListDoc />,
   "preview-frame": () => <PreviewFrameDoc />,
+  "process-match-card": () => <ProcessMatchCardDoc />,
+
+  "metric-tile": () => <MetricTileDoc />,
+  chart: () => <ChartDoc />,
 };

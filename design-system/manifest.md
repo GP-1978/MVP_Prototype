@@ -9,9 +9,10 @@ Foundation: **shadcn/ui** (Base UI style, Tailwind CSS v4) + **AI Elements** (ht
 |---|---|---|
 | shadcn components | `@/components/ui/<name>` | accordion, alert, alert-dialog, avatar, badge, breadcrumb, button, button-group, card, checkbox, collapsible, command, dialog, dropdown-menu, empty, field, hover-card, input, input-group, item, kbd, label, popover, progress, radio-group, resizable, scroll-area, select, separator, sheet, sidebar, skeleton, sonner (toast), spinner, switch, table, tabs, textarea, toggle, toggle-group, tooltip |
 | Custom UI atom | `@/components/ui/progress-ring` | `ProgressRing` (determinate circular progress) |
+| Charts | `@/components/ui/chart` | `ChartContainer`, `ChartTooltip(Content)`, `ChartLegend(Content)` with Recharts primitives; series colours are the `--chart-1…5` tokens (each ≥3:1) |
 | AI primitives (shadcn) | `@/components/ui/<name>` | trace, message, message-scroller, bubble, marker, attachment, code-block, questionnaire |
-| AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation` (any number of actions), `Terminal`, `TestResults`, `Suggestions`, `RunTimeline`, `DiffView`, `PromptInput` |
-| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle`, `DecisionCard`, `PlayBar`, `ProfileMenu`, `SidePanel`, `MasterDetailLayout`, `WorkspaceLayout`, `ActivityList`, `PreviewFrame`, `InboxRow`, `FieldList` |
+| AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation` (any number of actions), `Terminal`, `TestResults`, `Suggestions`, `RunTimeline`, `DiffView`, `PromptInput`, `Sources`, `StackTrace`, `ModelBadge` |
+| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle`, `DecisionCard`, `PlayBar`, `ProfileMenu`, `SidePanel`, `MasterDetailLayout`, `WorkspaceLayout`, `ActivityList`, `PreviewFrame`, `InboxRow`, `FieldList`, `ProcessMatchCard`, `ProcessMatchList`, `MetricTile` |
 | Icons | `lucide-react` (via screens: `import { XIcon } from "lucide-react"`) | one icon library only |
 | Class merging | `@/lib/utils` → `cn()` | |
 
@@ -57,6 +58,9 @@ To re-theme later, change the values in `app/globals.css` — all components fol
 - `InboxRow` — one row of the inbox/list panel. `status` (access, question, approval, reply, review, running, queued, done) picks the icon and type label so every row of a kind looks the same; plus title, meta, source line (ticket/chat), trailing time, new dot, selected state, running ring (`progress`), queue `position` and move up/down. Put rows in an `ItemGroup`.
 - `FieldList` — label/value pairs (`stacked` for narrow panels, `inline` for wider). `DetailPage` uses it.
 - `PromptInput` — the message composer, laid out like Claude: text field on top; below it ONE **+** button on the left (menu: Add files or photos, your own `menuItems`, and a **Connectors** submenu with a connected checklist — new add-ons stack under the +), and **model selector** + **mic** + **send** on the right. Hover any icon for an explainer tooltip. All extras optional (`allowAttachments`, `menuItems`, `connectors`, `models`, `voice`). Enter sends, Shift+Enter new line. Button states: *send* is inactive when empty (muted, does nothing; the bar stays enabled), active with text/files (filled), becomes **Stop** while `submitting`, and disabled only with the whole bar (`disabled`). *Mic* is idle / listening (red, pulsing) / disabled when unsupported. `voice` uses the browser speech engine (`hooks/use-speech-to-text.ts`) or accepts controlled state.
+- `ProcessMatchCard` / `ProcessMatchList` — one ranked agentic-process match: name, rationale, steps with approval gates marked, tags, "Best match"; the list is a radio group (arrow keys move and select).
+- `MetricTile` — one number with label, unit, hint and a change shown as arrow + words (loading and empty states). Charts: see Chart in the docs; always offer the data as a table.
+- `Sources` — knowledge-base sources used (collapsible), with an explicit retrieval-failed state. `StackTrace` — failed step with frames, first own-code frame highlighted. `ModelBadge` — model and version used (the run record and PR summary).
 - `Plan` / `Confirmation` / `Terminal` / `TestResults` / `Suggestions` — agent run steps, human approval gates, build/CI logs, test results, one-click replies.
 
 ## Visual standards (apply to every component and screen; live examples at `/patterns/spacing` and `/patterns/icons`)

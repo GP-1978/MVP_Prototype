@@ -9,7 +9,7 @@
 // Disabled controls, aria-hidden and sr-only content are skipped (exempt under WCAG).
 // Prints "0 failures" or the list of failing elements with the measured ratio.
 (async () => {
-  const slugs = ["", "workspace", "tokens", "icons", "spacing", "button", "form-controls", "tabs", "badge-avatar", "feedback", "progress-ring", "prompt-input", "plan", "run-timeline", "confirmation", "suggestions", "terminal", "test-results", "diff-view", "app-shell", "workspace-layout", "master-detail", "side-panel", "page-header", "profile-menu", "list-page", "detail-page", "field-list", "form-page", "empty-error", "inbox-row", "decision-card", "play-bar", "activity-list", "preview-frame"];
+  const slugs = ["", "workspace", "tokens", "icons", "spacing", "button", "form-controls", "tabs", "badge-avatar", "feedback", "progress-ring", "prompt-input", "plan", "run-timeline", "confirmation", "suggestions", "terminal", "test-results", "diff-view", "app-shell", "workspace-layout", "master-detail", "side-panel", "page-header", "profile-menu", "list-page", "detail-page", "field-list", "form-page", "empty-error", "inbox-row", "decision-card", "play-bar", "activity-list", "preview-frame", "sources", "stack-trace", "model-badge", "process-match-card", "metric-tile", "chart"];
   const cv = document.createElement("canvas");
   cv.width = cv.height = 1;
   const cx = cv.getContext("2d", { willReadFrequently: true });

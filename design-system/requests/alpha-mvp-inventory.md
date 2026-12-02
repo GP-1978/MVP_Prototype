@@ -85,15 +85,47 @@ All icons the HTML uses exist in Lucide (Lock, CircleHelp, ShieldCheck, MessageC
 - 🟡 **Small owner tasks: 17** — wrappers and patterns composed from components we already have, plus one install (`chart`).
 - ❌ **Missing: 3** — `ProgressRing`, `PreviewFrame`, and `CodeEditor` (recommend deferring; not in the PRD).
 
-## 8. Proposed owner batches (nothing built yet)
+## 8. Owner batches (all five built)
 1. **Shell & layout — ✅ built (see `/patterns` → Shell & layout):** `AppShell` slots (badge, header action, footer, top-bar actions, full-height mode); `ProfileMenu`; `MasterDetailLayout`; `SidePanel`; `WorkspaceLayout` (sidebar + inbox + conversation + context panel, reference at `/patterns/workspace`); `PageHeader` back/meta.
 2. **HITL gates — ✅ built (see `/patterns` → HITL gates):** `DecisionCard`; N-action `Confirmation`; `PlayBar`.
 3. **Run & review — ✅ built (see `/patterns` → Run & review):** `RunTimeline`, `ActivityList`, `DiffView`, `PreviewFrame` (iframe of a preview URL), `ProgressRing`.
 4. **Conversation — ✅ built (see `/patterns` → Conversation):** `PromptInput` (composer), `InboxRow`, `FieldList`.
-5. **PRD extras:** `ProcessMatchCard`, `Sources` / `Model Selector` / `Stack Trace` wrappers, `chart` install + `MetricTile`.
+5. **PRD extras — ✅ built (see `/patterns` → Workflow, AI elements, Data):** `ProcessMatchCard`, `Sources`, `StackTrace`, `ModelBadge` (the run-record display; model *choice* lives in PromptInput), `chart` installed + `MetricTile`.
 
 ## 9. Decisions needed before building screens
 - **Is the Play mode in the draft?** It is in the HTML but not in the PRD.
 - **Metrics screen:** in draft 1, or later?
 - **Escalation gate:** same card as other gates, or its own layout?
 - **`PreviewFrame`:** what does it embed for Alpha — a deployed preview URL?
+
+## 10. Status and PRD coverage (before designing screens)
+
+**Inventory result.** All 17 small owner tasks are done. Of the 3 missing items, `ProgressRing` and `PreviewFrame` are built; `CodeEditor` is deliberately deferred (not in the PRD). Beyond the inventory we also added: the four-cell `WorkspaceLayout`, a Storybook-style docs site (34 component pages), icon / spacing / type standards (`lib/ui-tokens.ts`), and a WCAG 2.2 AA pass with a repeatable check (`npm run check:contrast`, `scripts/contrast-scan.js`).
+
+**PRD coverage with the current design system**
+
+| PRD step / area | Ready from | Status |
+|---|---|---|
+| 1 Login (SSO) and connection check | `FormPage`/`Card`, `Item` + `Badge` | Compose; a `ConnectionStatus` row pattern would help |
+| 2 Enter story ID, source auto-detect | `Field`, `InputGroup`, `Badge` | Compose |
+| 3 Fetch story, confirm, "grounded on repo X" | `DetailPage`/`FieldList`, `DecisionCard`, `Badge`, `Sources`, `Alert` | Ready |
+| 4 Match process (ranked, rationale, gates), browse / search | `ProcessMatchCard`/`List`, `Command`, `InputGroup` | Ready |
+| 5 Run process, live step status, model, knowledge bases | `RunTimeline`, `Plan`, `ModelBadge`, `Sources`, `ProgressRing` | Ready |
+| 6 Platform HITL: pause / resume / kill, node failure, add info | `Button`, `AlertDialog`, `Alert`, `PromptInput` | **Small gap: `RunControls` pattern and its interaction spec** |
+| 7 Process HITL gates with refinement loop (max loops) | `DecisionCard`, `Message`/`Bubble`, `PromptInput`, `Badge` | Ready; optional `Thread` wrapper |
+| 8 Code on a feature branch | `DiffView`, `Terminal` | Ready |
+| 9 Compile, retries (max 3), escalation | `Terminal`, `StackTrace`, `Badge`, `DecisionCard` (3 actions) | Ready |
+| 10 Unit tests | `TestResults` | Ready |
+| 11 View rendered output / diff | `DiffView`, `PreviewFrame` | Ready (needs a preview URL) |
+| 12 PR created, linked to story, HITL decisions | `DetailPage`/`FieldList`, `TestResults`, `Table` | Compose |
+| 13 Hand off and notify | `sonner` toast, `Alert` | Ready |
+| Guardrails (blocked vs flagged) | `Alert` | Compose |
+| AAE metrics, cost per run / step / model, audit trail | `MetricTile`, `Chart`, `Table`, `ModelBadge` | Ready |
+| Inbox, conversation, context panel (the HTML layout) | `WorkspaceLayout`, `InboxRow`, `SidePanel`, `PlayBar`, `PromptInput` | Ready |
+| Settings: connected trackers, golden agents, roles | `ListPage`, `Item`, `Badge` | Compose |
+
+**Left before screens**
+1. Small components: `RunControls` (needs a short spec: what Pause / Resume / Kill do and when each is offered), `ConnectionStatus` rows, a centred auth layout for login, optional `Thread` wrapper.
+2. Four open decisions in section 9 (Play mode in draft 1, metrics screen in draft 1, escalation card, what `PreviewFrame` embeds).
+3. Brand tokens (colour, font, radius) are still the neutral shadcn defaults.
+4. Housekeeping: the conversation, docs-site and AA work is committed on `feature/conversation` but not pushed or merged, and the PRD-extras batch is uncommitted, so teammates' `main` does not have them yet.
