@@ -80,10 +80,9 @@ All icons the HTML uses exist in Lucide (Lock, CircleHelp, ShieldCheck, MessageC
 | AAE metrics (tokens, cost, retries, per step / per model, RAG scores) | 🟡 | `npx shadcn@latest add chart` (available in registry) + `MetricTile` wrapper on `Card` |
 | Session durability (waiting hours ≠ logged out) | ✅ | UI: "waiting since" `Badge` — behaviour is backend |
 
-## 7. Summary
-- ✅ **Available now: 28** (was 14 on Material UI).
-- 🟡 **Small owner tasks: 17** — wrappers and patterns composed from components we already have, plus one install (`chart`).
-- ❌ **Missing: 3** — `ProgressRing`, `PreviewFrame`, and `CodeEditor` (recommend deferring; not in the PRD).
+## 7. Summary (original estimate, draft 2)
+- ✅ Available: 28 · 🟡 Small owner tasks: 17 · ❌ Missing: 3.
+- **Superseded by section 10:** the checked result is 50 of 50 rows complete.
 
 ## 8. Owner batches (all five built)
 1. **Shell & layout — ✅ built (see `/patterns` → Shell & layout):** `AppShell` slots (badge, header action, footer, top-bar actions, full-height mode); `ProfileMenu`; `MasterDetailLayout`; `SidePanel`; `WorkspaceLayout` (sidebar + inbox + conversation + context panel, reference at `/patterns/workspace`); `PageHeader` back/meta.
@@ -98,34 +97,27 @@ All icons the HTML uses exist in Lucide (Lock, CircleHelp, ShieldCheck, MessageC
 - **Escalation gate:** same card as other gates, or its own layout?
 - **`PreviewFrame`:** what does it embed for Alpha — a deployed preview URL?
 
-## 10. Status and PRD coverage (before designing screens)
+## 10. Inventory re-run (checked, not estimated)
 
-**Inventory result.** All 17 small owner tasks are done. Of the 3 missing items, `ProgressRing` and `PreviewFrame` are built; `CodeEditor` is deliberately deferred (not in the PRD). Beyond the inventory we also added: the four-cell `WorkspaceLayout`, a Storybook-style docs site (34 component pages), icon / spacing / type standards (`lib/ui-tokens.ts`), and a WCAG 2.2 AA pass with a repeatable check (`npm run check:contrast`, `scripts/contrast-scan.js`).
+Run `npm run check:inventory`. It reads `design-system/inventory-map.json` (every row above, mapped to its component files and docs page) and reports each row as complete, partial or missing.
 
-**PRD coverage with the current design system**
-
-| PRD step / area | Ready from | Status |
+| | Before the re-run | After |
 |---|---|---|
-| 1 Login (SSO) and connection check | `FormPage`/`Card`, `Item` + `Badge` | Compose; a `ConnectionStatus` row pattern would help |
-| 2 Enter story ID, source auto-detect | `Field`, `InputGroup`, `Badge` | Compose |
-| 3 Fetch story, confirm, "grounded on repo X" | `DetailPage`/`FieldList`, `DecisionCard`, `Badge`, `Sources`, `Alert` | Ready |
-| 4 Match process (ranked, rationale, gates), browse / search | `ProcessMatchCard`/`List`, `Command`, `InputGroup` | Ready |
-| 5 Run process, live step status, model, knowledge bases | `RunTimeline`, `Plan`, `ModelBadge`, `Sources`, `ProgressRing` | Ready |
-| 6 Platform HITL: pause / resume / kill, node failure, add info | `Button`, `AlertDialog`, `Alert`, `PromptInput` | **Small gap: `RunControls` pattern and its interaction spec** |
-| 7 Process HITL gates with refinement loop (max loops) | `DecisionCard`, `Message`/`Bubble`, `PromptInput`, `Badge` | Ready; optional `Thread` wrapper |
-| 8 Code on a feature branch | `DiffView`, `Terminal` | Ready |
-| 9 Compile, retries (max 3), escalation | `Terminal`, `StackTrace`, `Badge`, `DecisionCard` (3 actions) | Ready |
-| 10 Unit tests | `TestResults` | Ready |
-| 11 View rendered output / diff | `DiffView`, `PreviewFrame` | Ready (needs a preview URL) |
-| 12 PR created, linked to story, HITL decisions | `DetailPage`/`FieldList`, `TestResults`, `Table` | Compose |
-| 13 Hand off and notify | `sonner` toast, `Alert` | Ready |
-| Guardrails (blocked vs flagged) | `Alert` | Compose |
-| AAE metrics, cost per run / step / model, audit trail | `MetricTile`, `Chart`, `Table`, `ModelBadge` | Ready |
-| Inbox, conversation, context panel (the HTML layout) | `WorkspaceLayout`, `InboxRow`, `SidePanel`, `PlayBar`, `PromptInput` | Ready |
-| Settings: connected trackers, golden agents, roles | `ListPage`, `Item`, `Badge` | Compose |
+| ✅ Complete | 34 | **50** |
+| 🟡 Partial | 12 | 0 |
+| ❌ Missing | 3 | 0 |
+| ⏸ Deferred | 1 | 0 |
+| **Rows** | 50 | 50 |
 
-**Left before screens**
-1. ~~Small components~~ — **built:** `RunControls` (draft spec in its docs page: what is offered per status; needs your review), `ConnectionStatus`, `AuthLayout` (example at `/patterns/auth`), `Thread`.
-2. Four open decisions in section 9 (Play mode in draft 1, metrics screen in draft 1, escalation card, what `PreviewFrame` embeds).
-3. Brand tokens (colour, font, radius) are still the neutral shadcn defaults.
-4. Housekeeping: the conversation, docs-site and AA work is committed on `feature/conversation` but not pushed or merged, and the PRD-extras batch is uncommitted, so teammates' `main` does not have them yet.
+**What the re-run found and what closed it**
+- ❌ Missing (3): `SectionHeader`, `RunChip`, `RunCard` — built.
+- 🟡 Partial (12): the context panel's **widen** button only called a handler (now really widens: `panelWide`); and 11 rows that were compositions with **no documented example** — now 10 recipe pages (new-run sheet, inbox top and bottom, context chips, story ID entry, story confirmation, process library search, guardrail alert, loop counters, PR handoff, audit trail).
+- ⏸ Deferred (1): the inline `CodeEditor` was built too, so nothing is parked.
+
+**Found while testing the new pages** (all fixed at the source, then re-scanned in light and dark): the command search box turned grey and its placeholder fell to 3.7:1 after form borders went to AA; and outline buttons inside a red alert inherited the red text (3.9–4.4:1 on the dark fill). Outline buttons now always set their own text colour.
+
+## 11. PRD coverage with the current design system
+
+Every PRD step now has its parts built and a documented example. See the screen proposal in `design-system/requests/alpha-mvp-screens.md`.
+
+**Still open before the screens** (these are decisions, not missing components): the four open decisions in section 9, and a review of the draft pause / resume / kill rules on the Run controls page. Brand tokens are still the neutral defaults.

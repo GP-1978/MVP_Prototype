@@ -1,6 +1,22 @@
 import type { ReactNode } from "react";
 import { ButtonDoc, BadgeAvatarDoc, FeedbackDoc, FormControlsDoc, TabsDoc } from "./basics";
 import { ConfirmationDoc, PlanDoc, SuggestionsDoc, TerminalDoc, TestResultsDoc } from "./ai";
+import {
+  AuditTrailDoc,
+  ContextChipsDoc,
+  GuardrailAlertDoc,
+  InboxFurnitureDoc,
+  LoopCountersDoc,
+  NewRunSheetDoc,
+  PrHandoffDoc,
+  ProcessLibraryDoc,
+  RunCardDoc,
+  RunChipDoc,
+  SectionHeaderDoc,
+  StoryConfirmationDoc,
+  StoryIdEntryDoc,
+} from "./recipes";
+import { CodeEditorDoc } from "./editor";
 import { AuthLayoutDoc, ConnectionStatusDoc, RunControlsDoc, ThreadDoc } from "./small";
 import { ChartDoc, MetricTileDoc, ModelBadgeDoc, ProcessMatchCardDoc, SourcesDoc, StackTraceDoc } from "./extras";
 import { IconsDoc, SpacingDoc, TokensDoc } from "./foundations";
@@ -43,6 +59,7 @@ export const pages: Record<string, () => ReactNode> = {
   terminal: () => <TerminalDoc />,
   "test-results": () => <TestResultsDoc />,
   "diff-view": () => <DiffViewDoc />,
+  "code-editor": () => <CodeEditorDoc />,
   sources: () => <SourcesDoc />,
   "stack-trace": () => <StackTraceDoc />,
   "model-badge": () => <ModelBadgeDoc />,
@@ -55,6 +72,7 @@ export const pages: Record<string, () => ReactNode> = {
   "page-header": () => <PageHeaderDoc />,
   "profile-menu": () => <ProfileMenuDoc />,
   "auth-layout": () => <AuthLayoutDoc />,
+  "section-header": () => <SectionHeaderDoc />,
 
   "list-page": () => <ListPageDoc />,
   "detail-page": () => <DetailPageDoc />,
@@ -70,6 +88,19 @@ export const pages: Record<string, () => ReactNode> = {
   "process-match-card": () => <ProcessMatchCardDoc />,
   "run-controls": () => <RunControlsDoc />,
   "connection-status": () => <ConnectionStatusDoc />,
+  "run-chip": () => <RunChipDoc />,
+  "run-card": () => <RunCardDoc />,
+
+  "new-run-sheet": () => <NewRunSheetDoc />,
+  "inbox-furniture": () => <InboxFurnitureDoc />,
+  "context-chips": () => <ContextChipsDoc />,
+  "story-id-entry": () => <StoryIdEntryDoc />,
+  "story-confirmation": () => <StoryConfirmationDoc />,
+  "process-library": () => <ProcessLibraryDoc />,
+  "guardrail-alert": () => <GuardrailAlertDoc />,
+  "loop-counters": () => <LoopCountersDoc />,
+  "pr-handoff": () => <PrHandoffDoc />,
+  "audit-trail": () => <AuditTrailDoc />,
 
   "metric-tile": () => <MetricTileDoc />,
   chart: () => <ChartDoc />,

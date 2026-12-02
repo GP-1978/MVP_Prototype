@@ -273,6 +273,7 @@ export function ShellDemo() {
         </Button>
       </div>
       <MasterDetailLayout
+        panelWide={wide}
         showDetail={selected !== undefined}
         panelOpen={panelOpen}
         onPanelOpenChange={setPanelOpen}

@@ -21,3 +21,6 @@ export * from "./MetricTile";
 export * from "./RunControls";
 export * from "./ConnectionStatus";
 export * from "./AuthLayout";
+export * from "./SectionHeader";
+export * from "./RunChip";
+export * from "./RunCard";

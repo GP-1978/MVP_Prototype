@@ -22,13 +22,15 @@ export interface MasterDetailLayoutProps {
   panelOpen?: boolean;
   /** Kept for API compatibility; the panel's own close button should call your state setter. */
   onPanelOpenChange?: (open: boolean) => void;
+  /** Makes the context cell wider (about 42% of the width instead of 28%). Ignored on phones. */
+  panelWide?: boolean;
   /** Phones: true shows the detail, false shows the list. Ignored on larger screens. */
   showDetail?: boolean;
   /** Reserved for assistive labelling of the panel cell. */
   panelLabel?: string;
 }
 
-export function MasterDetailLayout({ list, detail, panel, panelOpen = false, showDetail = false, panelLabel = "Context" }: MasterDetailLayoutProps) {
+export function MasterDetailLayout({ list, detail, panel, panelOpen = false, panelWide = false, showDetail = false, panelLabel = "Context" }: MasterDetailLayoutProps) {
   const isMobile = useIsMobile();
   const withPanel = Boolean(panel && panelOpen);
 
@@ -41,18 +43,18 @@ export function MasterDetailLayout({ list, detail, panel, panelOpen = false, sho
   }
 
   return (
-    <ResizablePanelGroup key={withPanel ? "three" : "two"} orientation="horizontal" className="min-h-0 flex-1">
-      <ResizablePanel id="list" defaultSize={withPanel ? "28%" : "34%"} minSize="20%" maxSize="45%">
+    <ResizablePanelGroup key={withPanel ? (panelWide ? "three-wide" : "three") : "two"} orientation="horizontal" className="min-h-0 flex-1">
+      <ResizablePanel id="list" defaultSize={withPanel ? (panelWide ? "24%" : "28%") : "34%"} minSize="20%" maxSize="45%">
         <div className="h-full overflow-y-auto">{list}</div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel id="detail" defaultSize={withPanel ? "44%" : "66%"} minSize="28%">
+      <ResizablePanel id="detail" defaultSize={withPanel ? (panelWide ? "34%" : "44%") : "66%"} minSize="28%">
         <div className="h-full overflow-y-auto">{detail}</div>
       </ResizablePanel>
       {withPanel && (
         <>
           <ResizableHandle withHandle />
-          <ResizablePanel id="panel" defaultSize="28%" minSize="20%" maxSize="50%">
+          <ResizablePanel id="panel" defaultSize={panelWide ? "42%" : "28%"} minSize="20%" maxSize="55%">
             <div role="region" aria-label={panelLabel} className="h-full">
               {panel}
             </div>

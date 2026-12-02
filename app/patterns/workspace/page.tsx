@@ -24,6 +24,7 @@ function Shell({ name, note, children }: { name: string; note: string; children?
 
 export default function WorkspacePage() {
   const [showDetail, setShowDetail] = useState(false);
+  const [panelWide, setPanelWide] = useState(false);
   // The context cell starts open wherever the cells fit side by side (tablet and up).
   const wide = useMediaQuery("(min-width: 768px)");
   const [choice, setChoice] = useState<boolean>();
@@ -40,6 +41,7 @@ export default function WorkspacePage() {
         footer: <Shell name="Footer" note="Profile at the bottom" />,
       }}
       showDetail={showDetail}
+      panelWide={panelWide}
       panelOpen={panelOpen}
       onPanelOpenChange={setPanelOpen}
       list={
@@ -62,7 +64,7 @@ export default function WorkspacePage() {
         </Shell>
       }
       panel={
-        <SidePanel title="Context shell" meta="Collapsible right panel" onClose={() => setPanelOpen(false)}>
+        <SidePanel title="Context shell" meta="Collapsible right panel" wide={panelWide} onToggleWide={() => setPanelWide((w) => !w)} onClose={() => setPanelOpen(false)}>
           <Shell name="Context shell" note="Run / Context / Code go here" />
         </SidePanel>
       }

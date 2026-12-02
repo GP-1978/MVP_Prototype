@@ -13,3 +13,4 @@ export * from "./sources";
 export * from "./stack-trace";
 export * from "./model-badge";
 export * from "./thread";
+export * from "./code-editor";

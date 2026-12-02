@@ -1,0 +1,589 @@
+{
+  "_about": "Machine-checkable version of design-system/requests/alpha-mvp-inventory.md. Run: npm run check:inventory. A row is COMPLETE when every listed component file exists AND every listed docs page exists (in nav.ts and pages.tsx). MISSING when a component file does not exist. PARTIAL when the components exist but a docs page is missing, or the row carries a `partial` note. DEFERRED rows are out of scope on purpose.",
+  "rows": [
+    {
+      "id": "1.1",
+      "section": "Layout & shell",
+      "item": "Collapsible sidebar (full / icon rail), brand, nav, count badges",
+      "components": [
+        "components/patterns/AppShell.tsx",
+        "components/ui/sidebar.tsx"
+      ],
+      "docs": [
+        "app-shell"
+      ]
+    },
+    {
+      "id": "1.2",
+      "section": "Layout & shell",
+      "item": "New chat action and profile menu in the sidebar",
+      "components": [
+        "components/patterns/AppShell.tsx",
+        "components/patterns/ProfileMenu.tsx"
+      ],
+      "docs": [
+        "profile-menu"
+      ]
+    },
+    {
+      "id": "1.3",
+      "section": "Layout & shell",
+      "item": "List | detail | context panes, resizable",
+      "components": [
+        "components/patterns/MasterDetailLayout.tsx",
+        "components/patterns/WorkspaceLayout.tsx"
+      ],
+      "docs": [
+        "master-detail",
+        "workspace-layout"
+      ]
+    },
+    {
+      "id": "1.4",
+      "section": "Layout & shell",
+      "item": "Context pane with tabs, close and widen",
+      "components": [
+        "components/patterns/SidePanel.tsx"
+      ],
+      "docs": [
+        "side-panel"
+      ]
+    },
+    {
+      "id": "1.5",
+      "section": "Layout & shell",
+      "item": "New-run sheet (prompt, link, attach, Cancel / Start)",
+      "components": [
+        "components/ui/dialog.tsx",
+        "components/ui/field.tsx",
+        "components/ui/textarea.tsx"
+      ],
+      "docs": [
+        "new-run-sheet"
+      ]
+    },
+    {
+      "id": "2.1",
+      "section": "List (inbox)",
+      "item": "Date line, title and greeting box with AI avatar",
+      "components": [
+        "components/ui/avatar.tsx",
+        "components/ui/card.tsx"
+      ],
+      "docs": [
+        "inbox-furniture"
+      ]
+    },
+    {
+      "id": "2.2",
+      "section": "List (inbox)",
+      "item": "Inbox tabs with counts",
+      "components": [
+        "components/ui/tabs.tsx",
+        "components/ui/badge.tsx"
+      ],
+      "docs": [
+        "tabs"
+      ]
+    },
+    {
+      "id": "2.3",
+      "section": "List (inbox)",
+      "item": "Section header (name + hint)",
+      "components": [
+        "components/patterns/SectionHeader.tsx"
+      ],
+      "docs": [
+        "section-header"
+      ]
+    },
+    {
+      "id": "2.4",
+      "section": "List (inbox)",
+      "item": "Inbox row by status, source line, time, new dot, selected",
+      "components": [
+        "components/patterns/InboxRow.tsx"
+      ],
+      "docs": [
+        "inbox-row"
+      ]
+    },
+    {
+      "id": "2.5",
+      "section": "List (inbox)",
+      "item": "Determinate progress ring",
+      "components": [
+        "components/ui/progress-ring.tsx"
+      ],
+      "docs": [
+        "progress-ring"
+      ]
+    },
+    {
+      "id": "2.6",
+      "section": "List (inbox)",
+      "item": "Move up / down on queued rows",
+      "components": [
+        "components/patterns/InboxRow.tsx"
+      ],
+      "docs": [
+        "inbox-row"
+      ]
+    },
+    {
+      "id": "2.7",
+      "section": "List (inbox)",
+      "item": "\"All caught up\" empty state",
+      "components": [
+        "components/patterns/EmptyState.tsx"
+      ],
+      "docs": [
+        "empty-error"
+      ]
+    },
+    {
+      "id": "2.8",
+      "section": "List (inbox)",
+      "item": "Footer: Completed today · N — View all",
+      "components": [
+        "components/ui/button.tsx"
+      ],
+      "docs": [
+        "inbox-furniture"
+      ]
+    },
+    {
+      "id": "2.9",
+      "section": "List (inbox)",
+      "item": "Play mode (Previous / Next / Exit)",
+      "components": [
+        "components/patterns/PlayBar.tsx"
+      ],
+      "docs": [
+        "play-bar"
+      ]
+    },
+    {
+      "id": "3.1",
+      "section": "Detail & approval gates",
+      "item": "Back link, eyebrow, title, ticket-key meta",
+      "components": [
+        "components/patterns/PageHeader.tsx"
+      ],
+      "docs": [
+        "page-header"
+      ]
+    },
+    {
+      "id": "3.2",
+      "section": "Detail & approval gates",
+      "item": "Header chips (run progress ring chip, Code chip)",
+      "components": [
+        "components/patterns/RunChip.tsx"
+      ],
+      "docs": [
+        "run-chip"
+      ]
+    },
+    {
+      "id": "3.3",
+      "section": "Detail & approval gates",
+      "item": "Approval gate (approve / deny)",
+      "components": [
+        "components/ai-elements/confirmation.tsx"
+      ],
+      "docs": [
+        "confirmation"
+      ]
+    },
+    {
+      "id": "3.4",
+      "section": "Detail & approval gates",
+      "item": "Question card with one-tap replies",
+      "components": [
+        "components/patterns/DecisionCard.tsx",
+        "components/ai-elements/suggestion.tsx"
+      ],
+      "docs": [
+        "decision-card",
+        "suggestions"
+      ]
+    },
+    {
+      "id": "3.5",
+      "section": "Detail & approval gates",
+      "item": "Escalation gate with three actions",
+      "components": [
+        "components/patterns/DecisionCard.tsx",
+        "components/ai-elements/confirmation.tsx"
+      ],
+      "docs": [
+        "decision-card",
+        "confirmation"
+      ]
+    },
+    {
+      "id": "3.6",
+      "section": "Detail & approval gates",
+      "item": "Decision card frame (label, question, why, context)",
+      "components": [
+        "components/patterns/DecisionCard.tsx"
+      ],
+      "docs": [
+        "decision-card"
+      ]
+    },
+    {
+      "id": "3.7",
+      "section": "Detail & approval gates",
+      "item": "Answered banner with Undo",
+      "components": [
+        "components/patterns/DecisionCard.tsx",
+        "components/ui/alert.tsx"
+      ],
+      "docs": [
+        "decision-card"
+      ]
+    },
+    {
+      "id": "3.8",
+      "section": "Detail & approval gates",
+      "item": "Segmented tabs in a card (Preview / Code / Diff / Tests)",
+      "components": [
+        "components/ui/tabs.tsx"
+      ],
+      "docs": [
+        "tabs"
+      ]
+    },
+    {
+      "id": "3.9",
+      "section": "Detail & approval gates",
+      "item": "Diff viewer (split and inline)",
+      "components": [
+        "components/ai-elements/diff-view.tsx"
+      ],
+      "docs": [
+        "diff-view"
+      ]
+    },
+    {
+      "id": "3.10",
+      "section": "Detail & approval gates",
+      "item": "Rendered preview of changed UI",
+      "components": [
+        "components/patterns/PreviewFrame.tsx"
+      ],
+      "docs": [
+        "preview-frame"
+      ]
+    },
+    {
+      "id": "3.11",
+      "section": "Detail & approval gates",
+      "item": "Build and test results",
+      "components": [
+        "components/ai-elements/test-results.tsx",
+        "components/ai-elements/terminal.tsx"
+      ],
+      "docs": [
+        "test-results",
+        "terminal"
+      ]
+    },
+    {
+      "id": "3.12",
+      "section": "Detail & approval gates",
+      "item": "Running card (current step, progress bar, controls, see every step)",
+      "components": [
+        "components/patterns/RunCard.tsx"
+      ],
+      "docs": [
+        "run-card"
+      ]
+    },
+    {
+      "id": "3.13",
+      "section": "Detail & approval gates",
+      "item": "Conversation thread",
+      "components": [
+        "components/ai-elements/thread.tsx"
+      ],
+      "docs": [
+        "thread"
+      ]
+    },
+    {
+      "id": "3.14",
+      "section": "Detail & approval gates",
+      "item": "Composer (attach, model, voice, send / stop)",
+      "components": [
+        "components/ai-elements/prompt-input.tsx"
+      ],
+      "docs": [
+        "prompt-input"
+      ]
+    },
+    {
+      "id": "3.15",
+      "section": "Detail & approval gates",
+      "item": "Field list (Type, Status, Assignee ...)",
+      "components": [
+        "components/patterns/FieldList.tsx"
+      ],
+      "docs": [
+        "field-list"
+      ]
+    },
+    {
+      "id": "3.16",
+      "section": "Detail & approval gates",
+      "item": "Context chips (\"What I looked at\")",
+      "components": [
+        "components/ui/button.tsx",
+        "components/ui/badge.tsx"
+      ],
+      "docs": [
+        "context-chips"
+      ]
+    },
+    {
+      "id": "3.17",
+      "section": "Detail & approval gates",
+      "item": "Inline code editor with line comments and quick fix",
+      "components": [
+        "components/ai-elements/code-editor.tsx"
+      ],
+      "docs": [
+        "code-editor"
+      ]
+    },
+    {
+      "id": "4.1",
+      "section": "Run & audit panel",
+      "item": "Run timeline with evidence",
+      "components": [
+        "components/ai-elements/run-timeline.tsx"
+      ],
+      "docs": [
+        "run-timeline"
+      ]
+    },
+    {
+      "id": "4.2",
+      "section": "Run & audit panel",
+      "item": "Activity list",
+      "components": [
+        "components/patterns/ActivityList.tsx"
+      ],
+      "docs": [
+        "activity-list"
+      ]
+    },
+    {
+      "id": "4.3",
+      "section": "Run & audit panel",
+      "item": "Full-log drill-down",
+      "components": [
+        "components/ai-elements/terminal.tsx"
+      ],
+      "docs": [
+        "terminal"
+      ]
+    },
+    {
+      "id": "4.4",
+      "section": "Run & audit panel",
+      "item": "Tooltips, toasts and save confirmations",
+      "components": [
+        "components/ui/tooltip.tsx",
+        "components/ui/sonner.tsx",
+        "components/ui/alert.tsx"
+      ],
+      "docs": [
+        "feedback"
+      ]
+    },
+    {
+      "id": "5.1",
+      "section": "Icons",
+      "item": "Every icon the layout uses (Lucide)",
+      "components": [
+        "lib/ui-tokens.ts"
+      ],
+      "docs": [
+        "icons"
+      ]
+    },
+    {
+      "id": "6.1",
+      "section": "PRD needs",
+      "item": "SSO login and tracker / repo connection check",
+      "components": [
+        "components/patterns/AuthLayout.tsx",
+        "components/patterns/ConnectionStatus.tsx"
+      ],
+      "docs": [
+        "auth-layout",
+        "connection-status"
+      ]
+    },
+    {
+      "id": "6.2",
+      "section": "PRD needs",
+      "item": "Story ID entry with source auto-detect",
+      "components": [
+        "components/ui/input-group.tsx",
+        "components/ui/field.tsx",
+        "components/ui/badge.tsx"
+      ],
+      "docs": [
+        "story-id-entry"
+      ]
+    },
+    {
+      "id": "6.3",
+      "section": "PRD needs",
+      "item": "Fetched-story confirmation, \"grounded on repo\", failed retrieval",
+      "components": [
+        "components/patterns/DecisionCard.tsx",
+        "components/patterns/FieldList.tsx",
+        "components/ai-elements/sources.tsx"
+      ],
+      "docs": [
+        "story-confirmation",
+        "sources"
+      ]
+    },
+    {
+      "id": "6.4",
+      "section": "PRD needs",
+      "item": "Ranked process matches with rationale, steps and gates",
+      "components": [
+        "components/patterns/ProcessMatchCard.tsx"
+      ],
+      "docs": [
+        "process-match-card"
+      ]
+    },
+    {
+      "id": "6.5",
+      "section": "PRD needs",
+      "item": "Browse / search the process library",
+      "components": [
+        "components/ui/command.tsx",
+        "components/patterns/ProcessMatchCard.tsx"
+      ],
+      "docs": [
+        "process-library"
+      ]
+    },
+    {
+      "id": "6.6",
+      "section": "PRD needs",
+      "item": "Pause / resume / kill and node failure",
+      "components": [
+        "components/patterns/RunControls.tsx"
+      ],
+      "docs": [
+        "run-controls"
+      ]
+    },
+    {
+      "id": "6.7",
+      "section": "PRD needs",
+      "item": "Guardrail violation: reason, blocked vs flagged",
+      "components": [
+        "components/ui/alert.tsx"
+      ],
+      "docs": [
+        "guardrail-alert"
+      ]
+    },
+    {
+      "id": "6.8",
+      "section": "PRD needs",
+      "item": "Model and version, knowledge-base sources",
+      "components": [
+        "components/ai-elements/model-badge.tsx",
+        "components/ai-elements/sources.tsx"
+      ],
+      "docs": [
+        "model-badge",
+        "sources"
+      ]
+    },
+    {
+      "id": "6.9",
+      "section": "PRD needs",
+      "item": "Refinement-loop and retry counters",
+      "components": [
+        "components/ui/badge.tsx",
+        "components/ui/progress.tsx"
+      ],
+      "docs": [
+        "loop-counters"
+      ]
+    },
+    {
+      "id": "6.10",
+      "section": "PRD needs",
+      "item": "Escalation: error logs and attempts",
+      "components": [
+        "components/ai-elements/stack-trace.tsx",
+        "components/ai-elements/terminal.tsx"
+      ],
+      "docs": [
+        "stack-trace",
+        "terminal"
+      ]
+    },
+    {
+      "id": "6.11",
+      "section": "PRD needs",
+      "item": "PR handoff: link, summary, results, process, decisions",
+      "components": [
+        "components/patterns/FieldList.tsx",
+        "components/ai-elements/test-results.tsx"
+      ],
+      "docs": [
+        "pr-handoff"
+      ]
+    },
+    {
+      "id": "6.12",
+      "section": "PRD needs",
+      "item": "Audit trail table: gate, wait time, decision, reason",
+      "components": [
+        "components/ui/table.tsx"
+      ],
+      "docs": [
+        "audit-trail"
+      ]
+    },
+    {
+      "id": "6.13",
+      "section": "PRD needs",
+      "item": "AAE metrics: tokens, cost, retries, per step / model",
+      "components": [
+        "components/patterns/MetricTile.tsx",
+        "components/ui/chart.tsx"
+      ],
+      "docs": [
+        "metric-tile",
+        "chart"
+      ]
+    },
+    {
+      "id": "6.14",
+      "section": "PRD needs",
+      "item": "Session durability: \"waiting since\" indicator",
+      "components": [
+        "components/patterns/DecisionCard.tsx"
+      ],
+      "docs": [
+        "decision-card"
+      ]
+    }
+  ]
+}

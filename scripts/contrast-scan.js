@@ -7,9 +7,12 @@
 //   icon           3:1                          icon-only buttons and links
 //   control-border 3:1                          input, textarea, input group, checkbox, switch
 // Disabled controls, aria-hidden, sr-only and fully transparent (hidden-by-design) content are skipped.
-// Prints "0 failures" or the list of failing elements with the measured ratio.
+// Prints "0 failures" or the list of failing elements with the measured ratio, and keeps it in
+// window.__contrastScanResult (read it later if the run is long).
 (async () => {
-  const slugs = ["", "workspace", "tokens", "icons", "spacing", "button", "form-controls", "tabs", "badge-avatar", "feedback", "progress-ring", "prompt-input", "plan", "run-timeline", "confirmation", "suggestions", "terminal", "test-results", "diff-view", "app-shell", "workspace-layout", "master-detail", "side-panel", "page-header", "profile-menu", "list-page", "detail-page", "field-list", "form-page", "empty-error", "inbox-row", "decision-card", "play-bar", "activity-list", "preview-frame", "sources", "stack-trace", "model-badge", "process-match-card", "metric-tile", "chart", "run-controls", "connection-status", "thread", "auth-layout", "auth"];
+  // Every docs page is found from the sidebar links, so new pages are scanned automatically.
+  const fromNav = [...document.querySelectorAll('a[href^="/patterns"]')].map((a) => a.getAttribute("href").replace(/^\/patterns\/?/, ""));
+  const slugs = [...new Set([...fromNav, "workspace", "auth"])];
   const cv = document.createElement("canvas");
   cv.width = cv.height = 1;
   const cx = cv.getContext("2d", { willReadFrequently: true });
@@ -120,5 +123,6 @@
   }
   console.log(`${total} checks across ${slugs.length} pages × 2 themes: ${all.length} failures`);
   if (all.length) console.table(all);
+  window.__contrastScanResult = { pages: slugs.length, checks: total, failures: all };
   return all;
 })();
