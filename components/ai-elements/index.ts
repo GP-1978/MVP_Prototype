@@ -6,3 +6,5 @@ export * from "./confirmation";
 export * from "./terminal";
 export * from "./test-results";
 export * from "./suggestion";
+export * from "./run-timeline";
+export * from "./diff-view";

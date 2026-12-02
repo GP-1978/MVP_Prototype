@@ -12,3 +12,5 @@ export * from "./ProfileMenu";
 export * from "./SidePanel";
 export * from "./MasterDetailLayout";
 export * from "./WorkspaceLayout";
+export * from "./ActivityList";
+export * from "./PreviewFrame";
