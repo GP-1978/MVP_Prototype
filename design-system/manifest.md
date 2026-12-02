@@ -11,8 +11,8 @@ Foundation: **shadcn/ui** (Base UI style, Tailwind CSS v4) + **AI Elements** (ht
 | Custom UI atom | `@/components/ui/progress-ring` | `ProgressRing` (determinate circular progress) |
 | Charts | `@/components/ui/chart` | `ChartContainer`, `ChartTooltip(Content)`, `ChartLegend(Content)` with Recharts primitives; series colours are the `--chart-1…5` tokens (each ≥3:1) |
 | AI primitives (shadcn) | `@/components/ui/<name>` | trace, message, message-scroller, bubble, marker, attachment, code-block, questionnaire |
-| AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation` (any number of actions), `Terminal`, `TestResults`, `Suggestions`, `RunTimeline`, `DiffView`, `PromptInput`, `Sources`, `StackTrace`, `ModelBadge` |
-| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle`, `DecisionCard`, `PlayBar`, `ProfileMenu`, `SidePanel`, `MasterDetailLayout`, `WorkspaceLayout`, `ActivityList`, `PreviewFrame`, `InboxRow`, `FieldList`, `ProcessMatchCard`, `ProcessMatchList`, `MetricTile` |
+| AI Elements (patterns) | `@/components/ai-elements` | `Plan`, `Confirmation` (any number of actions), `Terminal`, `TestResults`, `Suggestions`, `RunTimeline`, `DiffView`, `PromptInput`, `Sources`, `StackTrace`, `ModelBadge`, `Thread` |
+| Page patterns | `@/components/patterns` | `AppShell`, `PageHeader`, `ListPage`, `DetailPage`, `FormPage`, `EmptyState`, `ErrorState`, `ThemeToggle`, `DecisionCard`, `PlayBar`, `ProfileMenu`, `SidePanel`, `MasterDetailLayout`, `WorkspaceLayout`, `ActivityList`, `PreviewFrame`, `InboxRow`, `FieldList`, `ProcessMatchCard`, `ProcessMatchList`, `MetricTile`, `RunControls`, `ConnectionStatus`, `AuthLayout` |
 | Icons | `lucide-react` (via screens: `import { XIcon } from "lucide-react"`) | one icon library only |
 | Class merging | `@/lib/utils` → `cn()` | |
 
@@ -61,6 +61,10 @@ To re-theme later, change the values in `app/globals.css` — all components fol
 - `ProcessMatchCard` / `ProcessMatchList` — one ranked agentic-process match: name, rationale, steps with approval gates marked, tags, "Best match"; the list is a radio group (arrow keys move and select).
 - `MetricTile` — one number with label, unit, hint and a change shown as arrow + words (loading and empty states). Charts: see Chart in the docs; always offer the data as a table.
 - `Sources` — knowledge-base sources used (collapsible), with an explicit retrieval-failed state. `StackTrace` — failed step with frames, first own-code frame highlighted. `ModelBadge` — model and version used (the run record and PR summary).
+- `RunControls` — platform controls for a run: Pause / Resume / Retry step / Add info / Kill run, by status (running, paused, failed, waiting, completed, killed). Kill always asks first and says what is kept; a failed step shows the error in plain language with the next step. The per-status rules are the spec in its docs page.
+- `ConnectionStatus` — Jira / Azure DevOps / GitHub / CI rows with a state (connected, needs reconnecting, error, not connected) shown as icon and words, and the action to fix it.
+- `AuthLayout` — a centred card with no sidebar for sign-in and connecting tools (example: `/patterns/auth`).
+- `Thread` — the conversation with the agent: agent turns with avatar, the person's turns on the right, working indicator, empty state, jump-to-latest; follows the newest message.
 - `Plan` / `Confirmation` / `Terminal` / `TestResults` / `Suggestions` — agent run steps, human approval gates, build/CI logs, test results, one-click replies.
 
 ## Visual standards (apply to every component and screen; live examples at `/patterns/spacing` and `/patterns/icons`)

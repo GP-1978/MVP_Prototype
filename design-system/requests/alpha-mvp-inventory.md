@@ -125,7 +125,7 @@ All icons the HTML uses exist in Lucide (Lock, CircleHelp, ShieldCheck, MessageC
 | Settings: connected trackers, golden agents, roles | `ListPage`, `Item`, `Badge` | Compose |
 
 **Left before screens**
-1. Small components: `RunControls` (needs a short spec: what Pause / Resume / Kill do and when each is offered), `ConnectionStatus` rows, a centred auth layout for login, optional `Thread` wrapper.
+1. ~~Small components~~ — **built:** `RunControls` (draft spec in its docs page: what is offered per status; needs your review), `ConnectionStatus`, `AuthLayout` (example at `/patterns/auth`), `Thread`.
 2. Four open decisions in section 9 (Play mode in draft 1, metrics screen in draft 1, escalation card, what `PreviewFrame` embeds).
 3. Brand tokens (colour, font, radius) are still the neutral shadcn defaults.
 4. Housekeeping: the conversation, docs-site and AA work is committed on `feature/conversation` but not pushed or merged, and the PRD-extras batch is uncommitted, so teammates' `main` does not have them yet.

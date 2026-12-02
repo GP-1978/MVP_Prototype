@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ButtonDoc, BadgeAvatarDoc, FeedbackDoc, FormControlsDoc, TabsDoc } from "./basics";
 import { ConfirmationDoc, PlanDoc, SuggestionsDoc, TerminalDoc, TestResultsDoc } from "./ai";
+import { AuthLayoutDoc, ConnectionStatusDoc, RunControlsDoc, ThreadDoc } from "./small";
 import { ChartDoc, MetricTileDoc, ModelBadgeDoc, ProcessMatchCardDoc, SourcesDoc, StackTraceDoc } from "./extras";
 import { IconsDoc, SpacingDoc, TokensDoc } from "./foundations";
 import {
@@ -45,6 +46,7 @@ export const pages: Record<string, () => ReactNode> = {
   sources: () => <SourcesDoc />,
   "stack-trace": () => <StackTraceDoc />,
   "model-badge": () => <ModelBadgeDoc />,
+  thread: () => <ThreadDoc />,
 
   "app-shell": () => <AppShellDoc />,
   "workspace-layout": () => <WorkspaceLayoutDoc />,
@@ -52,6 +54,7 @@ export const pages: Record<string, () => ReactNode> = {
   "side-panel": () => <SidePanelDoc />,
   "page-header": () => <PageHeaderDoc />,
   "profile-menu": () => <ProfileMenuDoc />,
+  "auth-layout": () => <AuthLayoutDoc />,
 
   "list-page": () => <ListPageDoc />,
   "detail-page": () => <DetailPageDoc />,
@@ -65,6 +68,8 @@ export const pages: Record<string, () => ReactNode> = {
   "activity-list": () => <ActivityListDoc />,
   "preview-frame": () => <PreviewFrameDoc />,
   "process-match-card": () => <ProcessMatchCardDoc />,
+  "run-controls": () => <RunControlsDoc />,
+  "connection-status": () => <ConnectionStatusDoc />,
 
   "metric-tile": () => <MetricTileDoc />,
   chart: () => <ChartDoc />,

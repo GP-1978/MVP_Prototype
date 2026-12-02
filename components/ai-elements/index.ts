@@ -12,3 +12,4 @@ export * from "./prompt-input";
 export * from "./sources";
 export * from "./stack-trace";
 export * from "./model-badge";
+export * from "./thread";

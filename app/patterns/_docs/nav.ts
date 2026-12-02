@@ -44,6 +44,7 @@ export const docsNav: DocGroup[] = [
       { slug: "sources", title: "Sources", description: "The knowledge-base sources an answer was grounded on, and retrieval failures." },
       { slug: "stack-trace", title: "Stack trace", description: "A failed step with its stack frames, for the escalation gate." },
       { slug: "model-badge", title: "Model badge", description: "The model and version a step or run used." },
+      { slug: "thread", title: "Thread", description: "The conversation with the agent: turns, working indicator, jump to latest." },
     ],
   },
   {
@@ -55,6 +56,7 @@ export const docsNav: DocGroup[] = [
       { slug: "side-panel", title: "Side panel", description: "The collapsible context pane, with or without tabs." },
       { slug: "page-header", title: "Page header", description: "Title, eyebrow, meta line, back link and actions." },
       { slug: "profile-menu", title: "Profile menu", description: "Avatar and name with a menu, for the sidebar footer." },
+      { slug: "auth-layout", title: "Auth layout", description: "A centred card with no sidebar, for sign-in and connecting tools." },
     ],
   },
   {
@@ -76,6 +78,8 @@ export const docsNav: DocGroup[] = [
       { slug: "activity-list", title: "Activity list", description: "A newest-first log, one line each." },
       { slug: "preview-frame", title: "Preview frame", description: "A rendered preview with a desktop, tablet and phone switch." },
       { slug: "process-match-card", title: "Process match card", description: "A ranked agentic-process match with its steps and approval gates." },
+      { slug: "run-controls", title: "Run controls", description: "Pause, resume, kill and retry for a run, with what is offered in each status." },
+      { slug: "connection-status", title: "Connection status", description: "Whether Jira, Azure DevOps, GitHub and CI are connected, and how to fix them." },
     ],
   },
   {

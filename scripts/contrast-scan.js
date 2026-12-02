@@ -6,10 +6,10 @@
 //   placeholder    4.5:1                        inputs and textareas
 //   icon           3:1                          icon-only buttons and links
 //   control-border 3:1                          input, textarea, input group, checkbox, switch
-// Disabled controls, aria-hidden and sr-only content are skipped (exempt under WCAG).
+// Disabled controls, aria-hidden, sr-only and fully transparent (hidden-by-design) content are skipped.
 // Prints "0 failures" or the list of failing elements with the measured ratio.
 (async () => {
-  const slugs = ["", "workspace", "tokens", "icons", "spacing", "button", "form-controls", "tabs", "badge-avatar", "feedback", "progress-ring", "prompt-input", "plan", "run-timeline", "confirmation", "suggestions", "terminal", "test-results", "diff-view", "app-shell", "workspace-layout", "master-detail", "side-panel", "page-header", "profile-menu", "list-page", "detail-page", "field-list", "form-page", "empty-error", "inbox-row", "decision-card", "play-bar", "activity-list", "preview-frame", "sources", "stack-trace", "model-badge", "process-match-card", "metric-tile", "chart"];
+  const slugs = ["", "workspace", "tokens", "icons", "spacing", "button", "form-controls", "tabs", "badge-avatar", "feedback", "progress-ring", "prompt-input", "plan", "run-timeline", "confirmation", "suggestions", "terminal", "test-results", "diff-view", "app-shell", "workspace-layout", "master-detail", "side-panel", "page-header", "profile-menu", "list-page", "detail-page", "field-list", "form-page", "empty-error", "inbox-row", "decision-card", "play-bar", "activity-list", "preview-frame", "sources", "stack-trace", "model-badge", "process-match-card", "metric-tile", "chart", "run-controls", "connection-status", "thread", "auth-layout", "auth"];
   const cv = document.createElement("canvas");
   cv.width = cv.height = 1;
   const cx = cv.getContext("2d", { willReadFrequently: true });
@@ -65,7 +65,7 @@
       const r = ratio(fg, bg);
       if (r < need - 0.005) fails.push({ page: slug || "(overview)", theme: dark ? "dark" : "light", kind, ratio: +r.toFixed(2), need, fg: hex(fg), bg: hex(bg), label: (label || "").slice(0, 40), el: el.tagName.toLowerCase() + "." + String(el.className).split(" ").slice(0, 4).join(".") });
     };
-    const skip = (el) => el.closest(':disabled,[aria-disabled="true"],[aria-hidden="true"],.sr-only') || !el.getClientRects().length || el.getBoundingClientRect().width <= 1;
+    const skip = (el) => el.closest(':disabled,[aria-disabled="true"],[aria-hidden="true"],.sr-only') || !el.getClientRects().length || el.getBoundingClientRect().width <= 1 || opac(el) === 0;
 
     const tw = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
     let n;
