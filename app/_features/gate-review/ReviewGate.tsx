@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CircleAlertIcon, ShieldAlertIcon, TriangleAlertIcon } from "lucide-react";
 import { toast } from "sonner";
 import { DecisionCard, EmptyState, PreviewFrame } from "@/components/patterns";
@@ -33,6 +33,19 @@ export function ReviewGate({ run }: { run: Run }) {
   const [asking, setAsking] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [confirmStop, setConfirmStop] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const wasAsking = useRef(false);
+
+  // The buttons are replaced by the form, so move focus into it (this also scrolls it into view),
+  // and put focus back on "Ask for changes" when the person cancels.
+  useEffect(() => {
+    if (asking) {
+      root.current?.querySelector<HTMLTextAreaElement>("#review-feedback")?.focus();
+    } else if (wasAsking.current) {
+      [...(root.current?.querySelectorAll("button") ?? [])].find((b) => b.textContent?.trim() === "Ask for changes")?.focus();
+    }
+    wasAsking.current = asking;
+  }, [asking]);
 
   const diffs = run.diffs ?? [];
   const tests = run.tests ?? [];
@@ -63,7 +76,7 @@ export function ReviewGate({ run }: { run: Run }) {
   }`;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div ref={root} className="flex flex-col gap-4">
       <DecisionCard
         label="AAVA needs your review"
         question={blocked ? "This change is blocked" : "Is this change ready for a pull request?"}
