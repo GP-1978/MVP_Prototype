@@ -53,6 +53,14 @@ export function WorkspaceFrame({ runs, children }: { runs: Run[]; children: Reac
     },
   };
 
+  // My runs and Completed are the inbox on the All and Done tabs.
+  const inView = pathname === "/" && (inboxTab === "all" || inboxTab === "done") ? inboxTab : undefined;
+  const showInbox = (tab: string) => {
+    setInboxTab(tab);
+    setPlayIndex(null);
+    if (pathname !== "/") router.push("/");
+  };
+
   const needs = runs.filter(needsYou).length;
   const active = runs.filter((r) => r.status !== "completed").length;
   const done = runs.filter((r) => r.status === "completed").length;
@@ -69,10 +77,9 @@ export function WorkspaceFrame({ runs, children }: { runs: Run[]; children: Reac
             </Button>
           ),
           nav: [
-            { label: "Home", href: "/", icon: <HouseIcon />, badge: needs, active: pathname === "/" || onRun || pathname === "/new" },
-            // My runs and Completed become inbox views in task P1-A.
-            { label: "My runs", href: "/", icon: <ListChecksIcon />, count: active, active: false },
-            { label: "Completed", href: "/", icon: <CircleCheckIcon />, count: done, active: false },
+            { label: "Home", icon: <HouseIcon />, badge: needs, active: !inView && (pathname === "/" || onRun || pathname === "/new"), onClick: () => showInbox("needs") },
+            { label: "My runs", icon: <ListChecksIcon />, count: active, active: inView === "all", onClick: () => showInbox("all") },
+            { label: "Completed", icon: <CircleCheckIcon />, count: done, active: inView === "done", onClick: () => showInbox("done") },
             { label: "Settings", href: "/settings/trackers", icon: <SettingsIcon />, active: pathname.startsWith("/settings") },
           ],
           footer: (

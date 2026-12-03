@@ -7,6 +7,7 @@ export function inboxStatusOf(run: Run): InboxStatus {
     case "story-fetched":
     case "choosing-process":
     case "escalated":
+    case "failed":
       return "question";
     case "awaiting-plan":
       return "approval";
@@ -14,7 +15,6 @@ export function inboxStatusOf(run: Run): InboxStatus {
       return "review";
     case "running":
     case "paused":
-    case "failed":
       return "running";
     case "completed":
       return "done";
