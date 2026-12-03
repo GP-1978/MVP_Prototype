@@ -4,6 +4,10 @@ This repo is a **design-system base**. Products/prototypes are generated on top 
 
 Stack: Next.js App Router, TypeScript, **shadcn/ui (Base UI style) + AI Elements, Tailwind CSS v4, Lucide icons**. Material UI is not used.
 
+## Source of truth
+- "The PRD" = `docs/source-of-truth/alpha-mvp-prd.pdf`. "The HTML" / "the wireframe" = `docs/source-of-truth/aava-unified-inbox-wireframe.html`. Always read these files; never rely on memory. They are git-ignored: if they are missing, ask the user to upload them before starting. See `docs/source-of-truth/README.md`.
+- Taking over? Read `docs/HANDOFF.md` first.
+
 ## Always
 - Build screens ONLY from `@/components/ui/*`, `@/components/ai-elements` and `@/components/patterns`.
 - Start every screen from a pattern (ListPage, DetailPage, FormPage, AppShell...).

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Internal source documents: kept local, never committed (see docs/source-of-truth/README.md)
+/docs/source-of-truth/*.pdf
+/docs/source-of-truth/*.html
