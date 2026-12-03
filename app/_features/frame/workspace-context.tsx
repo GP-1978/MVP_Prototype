@@ -20,6 +20,9 @@ export interface WorkspaceState {
   /** Play mode: index into the runs waiting on the person, or null when off. */
   playIndex: number | null;
   setPlayIndex: (index: number | null) => void;
+  /** Controls the person used on a run this session (pause, retry, kill). Sample data is never changed. */
+  runStatus: Record<string, "running" | "paused" | "failed" | "killed">;
+  setRunStatus: (id: string, status: "running" | "paused" | "failed" | "killed") => void;
 }
 
 const WorkspaceContext = createContext<WorkspaceState | null>(null);

@@ -21,6 +21,8 @@ const eyebrows: Record<Run["status"], string> = {
   completed: "Completed",
 };
 
+const runEyebrows = { running: "Running", paused: "Paused", failed: "A step failed", killed: "Stopped by you" } as const;
+
 export function RunHeader({ run }: { run: Run }) {
   const ws = useWorkspace();
   const router = useRouter();
@@ -31,7 +33,7 @@ export function RunHeader({ run }: { run: Run }) {
         <ChevronLeftIcon /> Inbox
       </Button>
       <PageHeader
-        eyebrow={eyebrows[run.status]}
+        eyebrow={ws.runStatus[run.id] ? runEyebrows[ws.runStatus[run.id]] : eyebrows[run.status]}
         title={run.story.title}
         meta={
           <>
