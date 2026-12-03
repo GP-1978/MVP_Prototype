@@ -23,6 +23,12 @@ Stack: Next.js App Router, TypeScript, **shadcn/ui (Base UI style) + AI Elements
 - Never use real client or personal data; no data is provided yet, so use clearly fake placeholder content only when the PRD needs it.
 - Never work directly on `main`.
 
+## Alpha MVP app (screens)
+- Screens live in `app/_features/<task>/`; one folder = one task = one owner. Plan: `design-system/requests/alpha-mvp-screen-plan.md`.
+- Route files in `app/(workspace)` and `app/(auth)` are thin; the run's status picks the view in `app/_features/frame/RunView.tsx`. Replace only your task's placeholder.
+- Data comes only from `app/_sample/api.ts` (`getRun`, `listRuns`, `listConnections`); all content is fake. Need a new field or scenario? Ask the frame owner.
+- Branch `screen/<task-id>-<name>`, one task per PR, use the PR template.
+
 ## If something is missing
 Stop and say: "This needs a new component/token — request it from #ds-owners." Do not build the screen around the gap.
 

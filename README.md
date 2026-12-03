@@ -25,3 +25,7 @@ npx shadcn@latest add <component>
 
 ## Build something on top
 Open Claude Code in this repo (`claude`) and run `/build-from-prd` with your PRD. Screens are created in `app/<route>/`.
+
+## Alpha MVP screens
+
+Run `npm run dev` and open `/` for the workspace (inbox, run views). Each screen is a task in `app/_features/<task>/`; see `design-system/requests/alpha-mvp-screen-plan.md` for tasks, tracks and working agreements. Sample data is fake and lives in `app/_sample/`.

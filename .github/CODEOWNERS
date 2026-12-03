@@ -13,3 +13,11 @@
 /DESIGN.md               @GP-1978
 /.claude/                @GP-1978
 /.github/                @GP-1978
+
+# Phase 0 foundation: shell, data layer, routes. Feature folders under
+# /app/_features/<task>/ are owned by whoever holds the task (no entry needed).
+/app/_sample/            @GP-1978
+/app/_features/frame/    @GP-1978
+/app/_features/_shared/  @GP-1978
+/app/(workspace)/        @GP-1978
+/app/(auth)/             @GP-1978
