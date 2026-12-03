@@ -22,6 +22,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { text } from "@/lib/ui-tokens";
 import type { Run } from "@/app/_sample/api";
+import { useWorkspace } from "../frame/workspace-context";
 
 // C3 Code review (gate 3). Task P1-D. Shown for status: awaiting-review.
 // Review the change in four tabs, then approve (opens the pull request), ask for changes, or stop.
@@ -29,6 +30,7 @@ import type { Run } from "@/app/_sample/api";
 type Decision = "waiting" | "approved" | "changes" | "stopped";
 
 export function ReviewGate({ run }: { run: Run }) {
+  const ws = useWorkspace();
   const [decision, setDecision] = useState<Decision>("waiting");
   const [asking, setAsking] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -66,7 +68,7 @@ export function ReviewGate({ run }: { run: Run }) {
           : undefined;
 
   const actions = [
-    ...(blocked ? [] : [{ label: "Approve and open PR", onClick: () => { setDecision("approved"); toast("Change approved."); } }]),
+    ...(blocked ? [] : [{ label: "Approve and open PR", onClick: () => { ws.advance(); toast("Change approved. AAVA is opening the pull request."); } }]),
     { label: "Ask for changes", variant: "outline" as const, onClick: () => setAsking(true) },
     { label: "Stop run", variant: "outline" as const, onClick: () => setConfirmStop(true) },
   ];

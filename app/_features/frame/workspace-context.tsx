@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import type { Run } from "@/app/_sample/api";
 
 // State of the right-hand context panel, shared by the frame and any screen (header chips open it
 // on a tab; the panel's own buttons close or widen it). Provided by WorkspaceFrame.
@@ -21,6 +22,16 @@ export interface WorkspaceState {
   playIndex: number | null;
   setPlayIndex: (index: number | null) => void;
   /** Controls the person used on a run this session (pause, retry, kill). Sample data is never changed. */
+  /** The scenario's run as it is right now (empty before a run is started). */
+  runs: Run[];
+  /** Where the scenario is: 0 = no run yet, then 1 to 7 (see app/_sample/journey.ts). */
+  stage: number;
+  /** A decision was made: go to the next stage. */
+  advance: () => void;
+  /** Jump to a stage (used when a run is started, 0 to 1). */
+  goToStage: (stage: number) => void;
+  /** Start the demo again from an empty inbox. */
+  restart: () => void;
   runStatus: Record<string, "running" | "paused" | "failed" | "killed">;
   setRunStatus: (id: string, status: "running" | "paused" | "failed" | "killed") => void;
 }

@@ -19,6 +19,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { text } from "@/lib/ui-tokens";
 import type { Run } from "@/app/_sample/api";
+import { useWorkspace } from "../frame/workspace-context";
 
 // C2 Plan approval (gate 2). Task P1-C. Shown for status: awaiting-plan.
 // The person approves, asks for changes in a short conversation (a limited number of rounds), or
@@ -26,6 +27,7 @@ import type { Run } from "@/app/_sample/api";
 type Decision = "waiting" | "approved" | "rejected";
 
 export function PlanGate({ run }: { run: Run }) {
+  const ws = useWorkspace();
   const max = run.refinement?.max ?? 3;
   const [used, setUsed] = useState(run.refinement?.n ?? 0);
   const [decision, setDecision] = useState<Decision>("waiting");
@@ -74,7 +76,7 @@ export function PlanGate({ run }: { run: Run }) {
         waitingSince={run.waitingSince}
         resolved={resolved}
         actions={[
-          { label: "Approve plan", onClick: () => { setDecision("approved"); toast("Plan approved."); } },
+          { label: "Approve plan", onClick: () => { ws.advance(); toast("Plan approved. AAVA is writing the code."); } },
           { label: "Ask for changes", variant: "outline", onClick: focusComposer },
           { label: "Reject", variant: "outline", onClick: () => setConfirmReject(true) },
         ]}

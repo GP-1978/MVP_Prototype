@@ -1,3 +1,5 @@
+// KEPT FOR LATER SCENARIOS. The app now runs only Scenario 1 (journey.ts); the `runs` below are not
+// shown anywhere yet. Each later scenario will be written up, agreed, then moved into its own journey.
 // SAMPLE DATA: clearly fake, invented project "PROJ". No real client or personal data.
 // Screens must not import this file; use api.ts (getRun / listRuns / listConnections).
 //

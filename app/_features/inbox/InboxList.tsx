@@ -38,7 +38,8 @@ export function InboxList({ runs, loading, error, onRetry, userName = "Alex" }: 
   const pathname = usePathname();
   const router = useRouter();
   const { inboxTab, setInboxTab, playIndex: playing, setPlayIndex: setPlaying } = useWorkspace();
-  const tab = inboxTab as Tab;
+  // "auto" shows what needs the person, or everything when nothing does.
+  const tab: Tab = inboxTab === "auto" ? (runs.some(needsYou) ? "needs" : "all") : (inboxTab as Tab);
   const setTab = (t: Tab) => setInboxTab(t);
 
   const waiting = runs.filter(needsYou);
