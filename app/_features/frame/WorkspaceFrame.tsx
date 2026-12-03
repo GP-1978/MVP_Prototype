@@ -30,6 +30,8 @@ export function WorkspaceFrame({ runs, children }: { runs: Run[]; children: Reac
   const setPanelOpen = (open: boolean) => setChoice({ path: pathname, open });
   const [panelWide, setPanelWide] = useState(false);
   const [panelTab, setPanelTab] = useState("run");
+  const [inboxTab, setInboxTab] = useState("needs");
+  const [playIndex, setPlayIndex] = useState<number | null>(null);
 
   const state = {
     panelOpen,
@@ -38,6 +40,10 @@ export function WorkspaceFrame({ runs, children }: { runs: Run[]; children: Reac
     setPanelWide,
     panelTab,
     setPanelTab,
+    inboxTab,
+    setInboxTab,
+    playIndex,
+    setPlayIndex,
     togglePanelTab: (tab: string) => {
       if (panelOpen && panelTab === tab) setPanelOpen(false);
       else {

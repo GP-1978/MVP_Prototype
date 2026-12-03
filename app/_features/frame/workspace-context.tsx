@@ -14,6 +14,12 @@ export interface WorkspaceState {
   setPanelTab: (tab: string) => void;
   /** Open the panel on a tab, or close it if that tab is already showing. */
   togglePanelTab: (tab: string) => void;
+  /** Inbox state lives here because the list remounts when the layout changes (a run opens, the panel appears). */
+  inboxTab: string;
+  setInboxTab: (tab: string) => void;
+  /** Play mode: index into the runs waiting on the person, or null when off. */
+  playIndex: number | null;
+  setPlayIndex: (index: number | null) => void;
 }
 
 const WorkspaceContext = createContext<WorkspaceState | null>(null);
