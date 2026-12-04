@@ -12,6 +12,7 @@ import { ReviewGate } from "../gate-review/ReviewGate";
 import { StoryGate } from "../gate-story/StoryGate";
 import { PrHandoff } from "../pr-handoff/PrHandoff";
 import { RunHeader } from "../run-shell/RunHeader";
+import { RunPromptBar } from "../run-shell/RunPromptBar";
 import { RunningView } from "../run-shell/RunningView";
 import { useWorkspace } from "./workspace-context";
 
@@ -59,6 +60,7 @@ export function RunView({ run: routeRun }: { run: Run }) {
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-6">
       <RunHeader run={run} />
       {viewFor(run)}
+      {run.status !== "completed" && <RunPromptBar />}
     </div>
   );
 }
