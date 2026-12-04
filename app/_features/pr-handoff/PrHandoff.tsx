@@ -81,14 +81,15 @@ export function PrHandoff({ run }: { run: Run }) {
           <p className={text.meta}>No decisions were recorded.</p>
         ) : (
           <ItemGroup>
-            {run.decisions.map((d) => (
-              <Item key={d.gate} variant="outline" size="sm">
+            {run.decisions.map((d, i) => (
+              <Item key={`${d.gate}-${i}`} variant="outline" size="sm">
                 <ItemContent>
                   <ItemTitle>
                     {d.gate}: {d.decision}
                   </ItemTitle>
                   <ItemDescription>
                     {d.by} · {d.at} · waited {d.waited}
+                    {d.reason ? ` · ${d.reason}` : ""}
                   </ItemDescription>
                 </ItemContent>
               </Item>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CircleAlertIcon, ShieldAlertIcon, TriangleAlertIcon } from "lucide-react";
 import { toast } from "sonner";
 import { DecisionCard, EmptyState, PreviewFrame } from "@/components/patterns";
-import { DiffView, TestResults, Terminal } from "@/components/ai-elements";
+import { DiffView, TestResults, Terminal, Thread, type ThreadMessage } from "@/components/ai-elements";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog,
@@ -16,6 +16,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -26,8 +27,10 @@ import { useWorkspace } from "../frame/workspace-context";
 
 // C3 Code review (gate 3). Task P1-D. Shown for status: awaiting-review.
 // Review the change in four tabs, then approve (opens the pull request), ask for changes, or stop.
-// A blocked guardrail removes "Approve": it cannot be approved. Decisions are local (sample data).
-type Decision = "waiting" | "approved" | "changes" | "stopped";
+// A blocked guardrail removes "Approve": it cannot be approved. "Ask for changes" goes through the
+// journey: AAVA revises the same branch (a running view), then the updated change comes back here with
+// the thread kept. At the limit only Approve and Stop remain. Stop is local (sample data).
+type Decision = "waiting" | "approved" | "stopped";
 
 export function ReviewGate({ run }: { run: Run }) {
   const ws = useWorkspace();
@@ -49,6 +52,10 @@ export function ReviewGate({ run }: { run: Run }) {
     wasAsking.current = asking;
   }, [asking]);
 
+  const max = run.refinement?.max ?? ws.maxChanges;
+  const used = run.refinement?.n ?? 0;
+  const limitReached = used >= max;
+  const messages: ThreadMessage[] = run.messages.map((m) => ({ id: m.id, role: m.role, text: m.text, time: m.time }));
   const diffs = run.diffs ?? [];
   const tests = run.tests ?? [];
   const failed = tests.filter((t) => !t.passed).length;
@@ -61,15 +68,13 @@ export function ReviewGate({ run }: { run: Run }) {
   const resolved =
     decision === "approved"
       ? { title: "You approved the change", note: "AAVA opens the pull request next. You can undo this until it starts.", onUndo: () => setDecision("waiting") }
-      : decision === "changes"
-        ? { title: "You asked for changes", note: "AAVA reworks the change and asks you to review it again.", onUndo: () => setDecision("waiting") }
-        : decision === "stopped"
-          ? { title: "You stopped the run", note: "The branch is kept. No pull request is created.", onUndo: () => setDecision("waiting") }
-          : undefined;
+      : decision === "stopped"
+        ? { title: "You stopped the run", note: "The branch is kept. No pull request is created.", onUndo: () => setDecision("waiting") }
+        : undefined;
 
   const actions = [
     ...(blocked ? [] : [{ label: "Approve and open PR", onClick: () => { ws.advance(); toast("Change approved. AAVA is opening the pull request."); } }]),
-    { label: "Ask for changes", variant: "outline" as const, onClick: () => setAsking(true) },
+    ...(limitReached ? [] : [{ label: "Ask for changes", variant: "outline" as const, onClick: () => setAsking(true) }]),
     { label: "Stop run", variant: "outline" as const, onClick: () => setConfirmStop(true) },
   ];
 
@@ -89,6 +94,13 @@ export function ReviewGate({ run }: { run: Run }) {
       >
         <div className="flex flex-col gap-4">
           <p className={text.meta}>{summary}</p>
+
+          {run.changedSince && (
+            <Alert role="status">
+              <AlertTitle>I changed the same branch with your note</AlertTitle>
+              <AlertDescription>Since the last version: {run.changedSince.join(". ")}. The build and tests ran again.</AlertDescription>
+            </Alert>
+          )}
 
           {run.guardrail && (
             <Alert variant={blocked ? "destructive" : "default"} role={blocked ? "alert" : "status"}>
@@ -135,20 +147,39 @@ export function ReviewGate({ run }: { run: Run }) {
             </TabsContent>
           </Tabs>
 
-          {asking && decision === "waiting" && (
+          {decision === "waiting" && (used > 0 || limitReached) && (
+            <section className="flex flex-col gap-3" aria-label="Changes to the code">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className={text.groupTitle}>Your changes so far</h3>
+                <Badge variant={limitReached ? "destructive" : "secondary"}>
+                  {used} of {max} changes used
+                </Badge>
+              </div>
+              <Thread messages={messages} className="max-h-80" empty="No changes asked for yet." />
+              {limitReached && (
+                <Alert role="status">
+                  <AlertTitle>You have used all {max} changes</AlertTitle>
+                  <AlertDescription>Approve the change as it is, or stop the run and start again with more detail on the story.</AlertDescription>
+                </Alert>
+              )}
+            </section>
+          )}
+
+          {asking && decision === "waiting" && !limitReached && (
             <form
               className="flex flex-col gap-3 rounded-lg border bg-background p-4"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!feedback.trim()) return;
-                setAsking(false);
-                setFeedback("");
-                setDecision("changes");
+                ws.requestChanges("review", feedback);
+                toast("Changes sent. AAVA is revising the code.");
               }}
             >
               <Field>
-                <FieldLabel htmlFor="review-feedback">What should change?</FieldLabel>
-                <Textarea id="review-feedback" value={feedback} onChange={(e) => setFeedback(e.target.value)} placeholder="For example: the totals should stack under 360px" />
+                <FieldLabel htmlFor="review-feedback">
+                  What should change? ({max - used} {max - used === 1 ? "change" : "changes"} left)
+                </FieldLabel>
+                <Textarea id="review-feedback" value={feedback} onChange={(e) => setFeedback(e.target.value)} placeholder="For example: add more space between the rows on tablet" />
               </Field>
               <div className="flex gap-2">
                 <Button type="submit" disabled={!feedback.trim()}>

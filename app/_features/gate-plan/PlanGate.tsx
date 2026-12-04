@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/patterns";
 import { DecisionCard } from "@/components/patterns/DecisionCard";
@@ -23,35 +23,26 @@ import { useWorkspace } from "../frame/workspace-context";
 
 // C2 Plan approval (gate 2). Task P1-C. Shown for status: awaiting-plan.
 // The person approves, asks for changes in a short conversation (a limited number of rounds), or
-// rejects. Everything is local to this screen (sample data, nothing is sent).
+// rejects. A change request goes through the journey: AAVA revises the plan (a running view), then
+// the revised plan comes back here with the thread kept. Reject is local (sample data, nothing is sent).
 type Decision = "waiting" | "approved" | "rejected";
 
 export function PlanGate({ run }: { run: Run }) {
   const ws = useWorkspace();
-  const max = run.refinement?.max ?? 3;
-  const [used, setUsed] = useState(run.refinement?.n ?? 0);
+  const max = run.refinement?.max ?? ws.maxChanges;
+  const used = run.refinement?.n ?? 0;
   const [decision, setDecision] = useState<Decision>("waiting");
-  const [plan, setPlan] = useState(run.plan ?? []);
-  const [messages, setMessages] = useState<ThreadMessage[]>(run.messages.map((m) => ({ id: m.id, role: m.role, text: m.text, time: m.time })));
-  const [working, setWorking] = useState(false);
   const [confirmReject, setConfirmReject] = useState(false);
   const composer = useRef<HTMLDivElement>(null);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const plan = run.plan ?? [];
+  const messages: ThreadMessage[] = run.messages.map((m) => ({ id: m.id, role: m.role, text: m.text, time: m.time }));
 
   const limitReached = used >= max;
 
   const ask = (changes: string) => {
-    const t = changes.trim();
-    if (!t || limitReached || working) return;
-    setMessages((m) => [...m, { id: `u${m.length}`, role: "user", text: t }]);
-    setUsed((n) => n + 1);
-    setWorking(true);
-    timer.current = window.setTimeout(() => {
-      setPlan((p) => [...p, { name: t.length > 70 ? `${t.slice(0, 67)}...` : t }]);
-      setMessages((m) => [...m, { id: `a${m.length}`, role: "agent", text: "Done. I added that to the plan as the last step. Approve it, or tell me what else to change." }]);
-      setWorking(false);
-    }, 1200);
+    if (!changes.trim() || limitReached) return;
+    ws.requestChanges("plan", changes);
+    toast("Changes sent. AAVA is revising the plan.");
   };
 
   const focusComposer = () => composer.current?.querySelector("textarea")?.focus();
@@ -82,9 +73,15 @@ export function PlanGate({ run }: { run: Run }) {
         ]}
       >
         <div className="flex flex-col gap-4">
+          {run.changedSince && (
+            <Alert role="status">
+              <AlertTitle>I revised the plan with your note</AlertTitle>
+              <AlertDescription>Marked in the list below: {run.changedSince.join(", ")}.</AlertDescription>
+            </Alert>
+          )}
           <Plan
             title="Proposed plan"
-            steps={plan.map((s) => ({ title: s.hitl ? `${s.name} (you review this)` : s.name, status: "pending" as const }))}
+            steps={plan.map((s) => ({ title: `${s.changed ? "New or changed: " : ""}${s.name}${s.hitl ? " (you review this)" : ""}`, status: "pending" as const }))}
           />
           <section className="flex flex-col gap-2" aria-label="Sources">
             <h3 className={text.groupTitle}>What the plan is based on</h3>
@@ -101,7 +98,7 @@ export function PlanGate({ run }: { run: Run }) {
               {Math.min(used, max)} of {max} changes used
             </Badge>
           </div>
-          <Thread messages={messages} working={working} className="max-h-80" empty="No changes asked for yet." />
+          <Thread messages={messages} className="max-h-80" empty="No changes asked for yet." />
           {limitReached ? (
             <Alert role="status">
               <AlertTitle>You have used all {max} changes</AlertTitle>
@@ -111,10 +108,8 @@ export function PlanGate({ run }: { run: Run }) {
             <div ref={composer}>
               <PromptInput
                 label="What should change in the plan?"
-                placeholder="For example: also add a test for the booking forms"
+                placeholder="For example: also add a test for the tablet width"
                 allowAttachments={false}
-                submitting={working}
-                disabled={working}
                 note={`${max - used} ${max - used === 1 ? "change" : "changes"} left`}
                 onSubmit={(msg) => ask(msg.text)}
               />

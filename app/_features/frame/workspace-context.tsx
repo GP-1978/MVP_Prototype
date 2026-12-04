@@ -24,8 +24,14 @@ export interface WorkspaceState {
   /** Controls the person used on a run this session (pause, retry, kill). Sample data is never changed. */
   /** The scenario's run as it is right now (empty before a run is started). */
   runs: Run[];
-  /** Where the scenario is: 0 = no run yet, then 1 to 7 (see app/_sample/journey.ts). */
+  /** Where the scenario is: 0 = no run yet, then 1 to 9 (see app/_sample/journey.ts). */
   stage: number;
+  /** What the person asked for at each gate so far (the length is the round). */
+  changes: { plan: string[]; review: string[] };
+  /** The most changes the person can ask for at one gate. */
+  maxChanges: number;
+  /** Ask AAVA for changes at the plan or review gate: it revises, then brings the result back to the same gate. */
+  requestChanges: (gate: "plan" | "review", note: string) => void;
   /** A decision was made: go to the next stage. */
   advance: () => void;
   /** Jump to a stage (used when a run is started, 0 to 1). */

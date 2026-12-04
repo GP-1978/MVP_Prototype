@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CircleCheckIcon, SendIcon } from "lucide-react";
+import { CircleCheckIcon, RefreshCwIcon, SendIcon } from "lucide-react";
 import { toast } from "sonner";
 import { RunCard, RunControls } from "@/components/patterns";
 import type { RunStatus as ControlStatus } from "@/components/patterns/RunControls";
@@ -14,7 +14,8 @@ import { useWorkspace } from "../frame/workspace-context";
 
 // C1 Run in progress. Task P1-B. Shown for status: running, paused, failed.
 // The controls are local to this screen (sample data, nothing is sent): pause, resume, retry with a
-// short busy state, add information, and kill (which asks first).
+// short busy state, add information, and kill (which asks first). While AAVA revises after the person
+// asked for changes at a gate, a banner says so; the run then returns to that same gate.
 type Local = Extract<ControlStatus, "running" | "paused" | "failed" | "killed">;
 
 export function RunningView({ run }: { run: Run }) {
@@ -51,6 +52,16 @@ export function RunningView({ run }: { run: Run }) {
         detail={`Started ${run.startedAgo} · ${run.model.name} ${run.model.version}`}
         onSeeSteps={seeSteps}
       />
+
+      {run.revising && status !== "killed" && (
+        <Alert role="status">
+          <RefreshCwIcon />
+          <AlertTitle>Changes requested: AAVA is revising the {run.revising.gate === "plan" ? "plan" : "code"}</AlertTitle>
+          <AlertDescription>
+            You asked: &ldquo;{run.revising.note}&rdquo; I keep everything so far and bring the result back to the same {run.revising.gate === "plan" ? "plan approval" : "code review"}.
+          </AlertDescription>
+        </Alert>
+      )}
 
       {status === "killed" ? (
         <Alert>
