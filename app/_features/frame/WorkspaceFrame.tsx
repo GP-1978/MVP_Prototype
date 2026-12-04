@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { ProfileMenu, WorkspaceLayout } from "@/components/patterns";
 import { Button } from "@/components/ui/button";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { AUTO_STAGES, LAST_STAGE, runAt } from "@/app/_sample/journey";
+import { AUTO_STAGES, LAST_STAGE, MAX_CHANGES, NO_CHANGES, REVISING_STAGES, runAt, type Changes } from "@/app/_sample/journey";
 import { InboxList } from "../inbox/InboxList";
 import { needsYou } from "../inbox/inbox-status";
 import { ContextPanel } from "../run-shell/ContextPanel";
@@ -21,15 +21,20 @@ export function WorkspaceFrame({ children }: { children: ReactNode }) {
   const router = useRouter();
   const sideBySide = useMediaQuery("(min-width: 768px)");
 
-  // Scenario 1 progress. The two automatic stages tick forward by themselves, then move on.
-  const [journey, setJourney] = useState({ stage: 0, tick: 0 });
-  const live = runAt(journey.stage, journey.tick);
+  // Scenario progress. The automatic stages tick forward by themselves, then move on. The revising
+  // stages (AAVA reworks the plan or the code after "ask for changes") return to the gate they came from.
+  const [journey, setJourney] = useState<{ stage: number; tick: number; changes: Changes }>({ stage: 0, tick: 0, changes: NO_CHANGES });
+  const live = runAt(journey.stage, journey.tick, journey.changes);
   const runs = live ? [live] : [];
-  const auto = AUTO_STAGES[journey.stage];
+  const auto = AUTO_STAGES[journey.stage] ?? REVISING_STAGES[journey.stage];
   useEffect(() => {
     if (!auto) return;
     const timer = window.setTimeout(() => {
-      setJourney((j) => (j.tick + 1 >= auto.ticks ? { stage: Math.min(j.stage + 1, LAST_STAGE), tick: 0 } : { ...j, tick: j.tick + 1 }));
+      setJourney((j) => {
+        if (j.tick + 1 < auto.ticks) return { ...j, tick: j.tick + 1 };
+        const returnTo = REVISING_STAGES[j.stage]?.returnTo;
+        return { ...j, stage: returnTo ?? Math.min(j.stage + 1, LAST_STAGE), tick: 0 };
+      });
     }, auto.ms);
     return () => window.clearTimeout(timer);
   }, [journey, auto]);
@@ -60,10 +65,20 @@ export function WorkspaceFrame({ children }: { children: ReactNode }) {
     setPlayIndex,
     runs,
     stage: journey.stage,
-    advance: () => setJourney((j) => ({ stage: Math.min(j.stage + 1, LAST_STAGE), tick: 0 })),
-    goToStage: (stage: number) => setJourney({ stage, tick: 0 }),
+    changes: journey.changes,
+    maxChanges: MAX_CHANGES,
+    advance: () => setJourney((j) => ({ ...j, stage: Math.min(j.stage + 1, LAST_STAGE), tick: 0 })),
+    goToStage: (stage: number) => setJourney((j) => ({ ...j, stage, tick: 0 })),
+    requestChanges: (gate: "plan" | "review", note: string) =>
+      setJourney((j) => {
+        const text = note.trim();
+        const used = gate === "plan" ? j.changes.plan.length : j.changes.review.length;
+        // Only from the gate itself, with a note, and never past the limit.
+        if (!text || used >= MAX_CHANGES || j.stage !== (gate === "plan" ? 4 : 6)) return j;
+        return { stage: gate === "plan" ? 8 : 9, tick: 0, changes: { ...j.changes, [gate]: [...j.changes[gate], text] } };
+      }),
     restart: () => {
-      setJourney({ stage: 0, tick: 0 });
+      setJourney({ stage: 0, tick: 0, changes: NO_CHANGES });
       setInboxTab("auto");
       setPlayIndex(null);
       setRunStatuses({});

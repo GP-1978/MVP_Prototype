@@ -31,6 +31,8 @@ export interface ProcessStep {
   name: string;
   /** This step pauses for a human decision. */
   hitl?: boolean;
+  /** Added or changed in the latest round of requested changes. */
+  changed?: boolean;
 }
 
 export interface ProcessDef {
@@ -149,8 +151,12 @@ export interface Run {
   sources: SourceRef[];
   /** Set when status is "failed". */
   error?: { title: string; detail: string; nextStep: string };
-  /** Plan-approval refinement loop. */
+  /** Refinement loop at the plan or review gate: changes used so far and the limit. */
   refinement?: { n: number; max: number };
+  /** Set while AAVA is revising after the person asked for changes. */
+  revising?: { gate: "plan" | "review"; note: string };
+  /** What changed since the last version the person saw (review gate, after a revision). */
+  changedSince?: string[];
   /** The plan awaiting approval. */
   plan?: ProcessStep[];
   /** Code review. */
